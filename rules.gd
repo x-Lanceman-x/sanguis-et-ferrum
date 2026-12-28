@@ -71,6 +71,13 @@ var strayed := false # just left a swept lane sideways
 var laid: Array = [] # what the last step cut: [trails or lanes, hex, sides]
 var shun := false # stays out of the crater here
 var under := false # moving along under water instead of over it
+var high_flight := false # optional rule: grav vehicles may leave normal flight
+var level := 0 # 0 normal flight, 1 tree-top, 2 low altitude
+var rose := 0 # levels climbed (or, below 0, dropped) this turn; one at most
+var falling := false # a squad that has just jumped out: no cover yet
+const LEVELS = ["normal flight", "tree-top flight", "low-altitude flight"]
+const FALL = [0, 2, 10] # added to the velocity when something drops out of the air from there
+const TOP_SPEED = 75
 var was_under := false # and was already doing so when the turn began
 
 func load_map(path: String) -> void:
@@ -130,6 +137,35 @@ const FOOT_COST = {"Clear": 1, "Light Woods": 2, "Heavy Woods": 3, "Rubble": 4, 
 func submerged() -> bool:
 	return under or (grounded and not walks() and hex_at(pos).terrain == "Lake")
 
+# How far above its hex this unit is, for lines of sight. Nothing on the ground reaches low altitude.
+func lift() -> int:
+	return floor + [0, 1, 99][level]
+
+# Up or down one level for a point of thrust, before moving.
+func shift_level(step: int) -> void:
+	var to := level + step
+	if walks() or fort: log_text = "Only grav vehicles fly."
+	elif not high_flight: log_text = "High flight is off for this battle."
+	elif driver_out or immobile: log_text = "Cannot steer."
+	elif under: log_text = "Come up from under water first."
+	elif moved > 0 or acted or braked: log_text = "Change level before moving."
+	elif to < 0 or to > 2: log_text = "Already at %s." % LEVELS[level]
+	elif rose != 0: log_text = "One level a turn."
+	elif thrust <= 0: log_text = "No thrust left."
+	else:
+		thrust -= 1
+		level = to
+		rose = step
+		grounded = false
+		hull_down = false
+		log_text = "Now at %s." % LEVELS[level]
+		if step < 0: # at once subject to the speed limit down here
+			var limit: int = 20 if level == 1 or not hex_at(pos).roads.is_empty() else TERRAIN[hex_at(pos).terrain][0]
+			if smoke.has(pos) and level == 0: limit = ceili(limit / 2.0)
+			if tsr_lost: limit = ceili(limit / 2.0)
+			if velocity < 0: limit = ceili(limit / 2.0)
+			speed_check(limit)
+
 # Thrust left after getting off the ground, out of a crater or up from a lake bed.
 func start_thrust() -> int:
 	if driver_out or immobile: return 0
@@ -156,15 +192,15 @@ func adrift() -> bool:
 # Known enemy mines here, coming in by this hexside? Your own know you and stay quiet.
 # Engineers are not put off: they sweep as they go.
 func mined(c: Vector2i, by := -1) -> bool:
-	return mines.has(c) and mines[c].has(1 - side) and not sweeps() and safe_ways(lanes, c, by).is_empty()
+	return level < 2 and mines.has(c) and mines[c].has(1 - side) and not sweeps() and safe_ways(lanes, c, by).is_empty()
 
 # The same, counting the ones nobody has told you about.
 func trapped(c: Vector2i, by := -1) -> bool:
-	return buried.get(c, -1) == 1 - side or (mines.has(c) and mines[c].has(1 - side) and safe_ways(lanes, c, by).is_empty())
+	return level < 2 and (buried.get(c, -1) == 1 - side or (mines.has(c) and mines[c].has(1 - side) and safe_ways(lanes, c, by).is_empty()))
 
 # Engineering gear works in normal flight, with somebody at the controls.
 func sweeps() -> bool:
-	return cutter and gear and not driver_out and not under and not walks()
+	return cutter and gear and level == 0 and not driver_out and not under and not walks()
 
 # Every hexside joined to this one by a path, itself included.
 static func safe_ways(ways: Dictionary, c: Vector2i, by: int) -> Array:
@@ -237,6 +273,7 @@ func start_turn() -> void:
 		road_bonus = false
 		return
 	was_under = under
+	rose = 0
 	thrust = start_thrust()
 	vp = 0 if immobile else absi(velocity)
 	straight = 0
@@ -260,6 +297,9 @@ func accelerate() -> void:
 		log_text = "Lifted off: can move next turn."
 		return
 	if acted or braked or thrust <= 0: return
+	if velocity >= TOP_SPEED:
+		log_text = "Air resistance: %d is the most." % TOP_SPEED
+		return
 	thrust -= 1
 	velocity += 1
 	vp = absi(velocity)
@@ -312,6 +352,10 @@ func turn_need() -> int:
 	if v <= 29: return 4
 	return 5
 
+# Would turn() do anything for a grav vehicle?
+func can_turn(step: int) -> bool:
+	return not (driver_out or braked or immobile or (step < 0 and no_left) or (step > 0 and no_right)) and ((still and moved == 0) or straight >= turn_need())
+
 func turn(step: int) -> void:
 	if foot:
 		facing = posmod(facing + step, 6)
@@ -332,20 +376,23 @@ func turn(step: int) -> void:
 func entry(from: Vector2i, to: Vector2i, dir: int) -> Dictionary:
 	var a := hex_at(from)
 	var b := hex_at(to)
+	if level == 2: return {"cost": 1, "limit": TOP_SPEED, "road": false, "rise": b.elev - a.elev, "trail": false} # above everything
+	var ground: String = b.terrain
+	if level == 1 and not (buildings.has(to) and buildings[to].standing > 1): ground = "Clear" # over the trees and low roofs
 	var paved: bool = dir in a.roads and (dir + 3) % 6 in b.roads
-	var trail: bool = not walks() and trails.has(to) and not safe_ways(trails, to, (dir + 3) % 6).is_empty()
+	var trail: bool = not walks() and level == 0 and trails.has(to) and not safe_ways(trails, to, (dir + 3) % 6).is_empty()
 	var road: bool = paved or trail or (dir in a.edges and (dir + 3) % 6 in b.edges and not walks()) # rivers and cut paths are roads to grav vehicles
 	var rise: int = b.elev - a.elev
 	var slope := rise
 	if rise < 0: slope = [0, 0, -1, -1, -2, -3][mini(-rise, 5)]
 	if walks(): return {"cost": maxi(0, (1 if paved else maxi(FOOT_COST.get(b.terrain, 99), 2 if not b.edges.is_empty() else 0)) + slope), "limit": 99, "road": paved, "rise": rise, "barred": (b.terrain == "Lake" and not paved) or absi(rise) >= 4}
 	if under: return {"cost": 4 + mini(slope, 5), "limit": 1, "road": false, "rise": rise, "barred": b.terrain != "Lake"}
-	var limit: int = 20 if road else TERRAIN[b.terrain][0]
+	var limit: int = 20 if road else TERRAIN[ground][0]
 	if absi(rise) >= 4: limit = mini(limit, 16)
-	if smoke.has(to): limit = ceili(limit / 2.0)
+	if smoke.has(to) and level == 0: limit = ceili(limit / 2.0)
 	if tsr_lost: limit = ceili(limit / 2.0)
 	if velocity < 0: limit = ceili(limit / 2.0)
-	return {"cost": maxi(0, (1 if road else TERRAIN[b.terrain][1]) + mini(slope, 5)), "limit": limit, "road": road, "rise": rise, "trail": trail}
+	return {"cost": maxi(0, (1 if road else TERRAIN[ground][1]) + mini(slope, 5)), "limit": limit, "road": road, "rise": rise, "trail": trail}
 
 func is_exit(c: Vector2i) -> bool:
 	return (exit_dx < 0 and c.x < 1) or (exit_dx > 0 and c.x > width)
@@ -398,7 +445,7 @@ func move(back := false) -> void:
 		return
 	var limit: int = info.limit
 	laid = []
-	strayed = lane.get("hex", Vector2i.ZERO) == pos and mines.has(pos) and mines[pos].has(1 - side) and not submerged() and not dir in lane.sides
+	strayed = lane.get("hex", Vector2i.ZERO) == pos and mines.has(pos) and mines[pos].has(1 - side) and level < 2 and not submerged() and not dir in lane.sides
 	if strayed and dry: risk = true
 	if not dry: # paths follow the way in and the way out
 		if sweeps() and hex_at(pos).terrain.ends_with("Woods"): lay(trails, dir)
@@ -424,6 +471,10 @@ func move(back := false) -> void:
 		road_bonus = true
 		log_text = "Road Bonus: one extra hex."
 	if dry and mined(to, gate): risk = true
+	speed_check(limit)
+
+# Going too fast for the terrain takes a piloting roll.
+func speed_check(limit: int) -> void:
 	var over := absi(velocity) - limit
 	if over > 0 and dry:
 		risk = true
@@ -466,7 +517,7 @@ func can_finish() -> bool:
 	return false
 
 func grounding_damage() -> int:
-	var hit := absi(velocity) * 10
+	var hit: int = (absi(velocity) + FALL[level]) * 10
 	return hit / 2 if hex_at(pos).terrain == "Lake" else hit
 
 func end_turn(ground: bool) -> void:
@@ -491,6 +542,7 @@ func end_turn(ground: bool) -> void:
 		damage.bottom += hit
 		log_text = "Grounded: %d bottom damage." % hit
 		velocity = 0
+		level = 0
 		under = false
 	hull_down = grounded and nestles()
 	start_turn()

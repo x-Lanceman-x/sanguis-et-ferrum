@@ -22,7 +22,7 @@ const LAST_ORBIT = 12 # latest first turn a ship can be set to arrive
 const LONGEST_ORBIT = 6
 const THOR_POINTS = 10 # for each turn a mission can be called
 const THOR_CLUSTERS = 9 # a satellite carries nine, and drops one a turn
-const START = {"house": {"indoor": false}, # house rules, all off to begin with
+const START = {"house": {"indoor": false, "flight": true}, # the house rule, off to begin with, and the optional rule for high flight
 	"yellow": ["Liberator", "Liberator", "Liberator"], "red": ["Liberator", "Liberator", "Liberator"], "map": "Map1", "theme": "Grass", "range": "Medium", "troops": {"yellow": "Regular", "red": "Regular"}, "leaders": {"yellow": 2, "red": 2}, "squads": {"yellow": "Missiles", "red": "Missiles"},
 	"artillery": {"yellow": 0, "red": 0}, "naval": {"yellow": NO_SHIP, "red": NO_SHIP}, "thor": {"yellow": {"from": 1, "turns": 0}, "red": {"from": 1, "turns": 0}},
 	"mission": {"goal": "None", "hex": [0, 0], "holder": "Neither", "turns": 15, "budget": 0, "craters": 0, "mines": 0, "hidden": 0, "forts": []}}

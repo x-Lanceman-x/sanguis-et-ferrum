@@ -58,7 +58,7 @@ func has_smoke_gun() -> bool:
 
 func smoke_gun(g, c: Vector2i) -> Dictionary:
 	if not has_smoke_gun() or c == g.pos or (aimed != Vector2i.ZERO and c != aimed): return {}
-	return {"name": "Mortar", "key": "tube %d" % tubes_used} if distance(g.pos, c) <= 20 and los(g, g.pos, c, g.floor) else {}
+	return {"name": "Mortar", "key": "tube %d" % tubes_used} if distance(g.pos, c) <= 20 and los(g, g.pos, c, g.lift()) else {}
 func can_command() -> bool: return not destroyed and not crew
 func can_vulcan() -> bool: return false
 func can_paint() -> bool: return not destroyed and not crew and riding < 0 and not withdrawing and hiding == 0
@@ -106,7 +106,7 @@ func solve(g, t, foe) -> Dictionary:
 		sol.ok = sees.is_valid() and sees.call(t.pos) if foe.squad else sol.spotted
 	sol.forward = true
 	sol["moved"] = t.has_moved() or (sol.get("indoors", false) and t.floor != t.from_floor)
-	if sol.range == 0 and not foe.squad and foe.fort == null: # close assault: no help from terrain or craters
+	if sol.range == 0 and not foe.squad and foe.fort == null and sol.below == 0: # close assault: no help from terrain or craters
 		sol.gun = sol.base
 		sol.cover = 0
 		sol.energy = sol.gun - sol.shield
@@ -135,7 +135,7 @@ func plan_fire(sol: Dictionary, want: String) -> Array:
 	var kinds := [weapons[1], weapons[0]] if want == "heavy" else [weapons[0], weapons[1]]
 	for w in kinds:
 		if why_not(w, sol) != "": continue
-		var count: int = mini(tubes() if mortars else missiles_left(), volley) if w.kind != "iwf" else (1 if sol.moved else 3 if sol.range == 0 else 2)
+		var count: int = mini(tubes() if mortars else missiles_left(), volley) if w.kind != "iwf" else (1 if sol.moved else 3 if sol.range == 0 and sol.get("below", 0) == 0 else 2)
 		var list: Array = []
 		for i in count: list.append(w)
 		return list
@@ -172,11 +172,12 @@ func fire(g, t, foe, want: String, _part := "") -> Array[String]:
 	fired = true
 	var side: String = sol.side
 	if foe.fort != null: side = "installation"
+	elif sol.below > 0: side = "Bottom" if belly_hit(sol.below, sol.range) else side
 	elif sol.range == 0 and not foe.squad: side = weak_spot(foe)
 	elif randi_range(1, 10) <= (7 if t.hull_down else 3): side = "Turret"
 	var log: Array[String] = ["Range %d, location %s" % [sol.range, "infantry" if foe.squad else side]]
 	var need: int = sol.energy
-	if sol.range == 0 and not foe.squad and foe.fort == null and foe.painted_by.is_empty(): # the shield of the side it picked
+	if sol.range == 0 and not foe.squad and foe.fort == null and sol.below == 0 and foe.painted_by.is_empty(): # the shield of the side it picked
 		var s := "Front" if side == "Turret" else side
 		need = sol.gun - (0 if foe.both(s + " Shield") else foe.shield[s])
 	if not shield_counts(list[0]): need = sol.gun

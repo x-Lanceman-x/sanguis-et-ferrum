@@ -43,12 +43,18 @@ func _ready() -> void:
 	map_panel()
 	var house := HBoxContainer.new() # house rules, top right
 	add_child(house)
-	house.position = Vector2(860, 24)
-	house.size = Vector2(396, 32)
+	house.position = Vector2(700, 24)
+	house.size = Vector2(556, 32)
 	house.alignment = BoxContainer.ALIGNMENT_END
-	UI.label(house, "House rule:", 15, UI.DIM)
+	house.add_theme_constant_override("separation", 14)
+	var flight := CheckBox.new()
+	flight.text = "High flight"
+	flight.button_pressed = Setup.current.house.flight
+	flight.tooltip_text = "Optional rule from the book. Grav vehicles can climb to tree-top or low-altitude flight:\nfaster and over the terrain, but in plain view, and hit on the thin bottom armor from below.\nSquads can jump from them as they pass."
+	flight.toggled.connect(func(on): Setup.current.house.flight = on)
+	house.add_child(flight)
 	var indoor := CheckBox.new()
-	indoor.text = "squads can fight inside buildings"
+	indoor.text = "House rule: squads can fight inside buildings"
 	indoor.button_pressed = Setup.current.house.indoor
 	indoor.tooltip_text = "Not in the rulebook. Enemy squads on the same floor of a building can shoot each other.\nRifles only, under the close assault rules, with the building's cover off the casualty roll.\nWithout it, people inside can only be hurt by shelling the building."
 	indoor.toggled.connect(func(on): Setup.current.house.indoor = on)

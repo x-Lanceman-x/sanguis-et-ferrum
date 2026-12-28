@@ -16,6 +16,7 @@ To update a clone, run `git pull`. Your own maps and last battle setup are kept 
 - 33 grav and 21 ground vehicles, infantry and mortar squads, and defense installations
 - Battles of up to nine vehicles a side, with objectives, turn limits and victory points
 - Artillery, naval fire, Thor satellites, mines, smoke, engineers and hidden units
+- Tree-top and low-altitude flight for grav vehicles (**+** and **-** change height), with squads jumping out by grav belt
 - A map editor, and grass, desert and snow themes
 - A camera that shows the battle from any unit's seat
 

@@ -262,7 +262,7 @@ func damage_report(g) -> Array:
 	for n in [1, 2, 3]: ammo += boxes("Ammo %d" % n)
 	if ammo > 0: list.append(["Ammo", "The ammunition survived this hit. Every further hit here risks an explosion that destroys the tank.", false])
 	if lost("Bottom Shield A") or lost("Bottom Shield B"):
-		list.append(["Bottom Shield", "No effect for now: nothing in the game can shoot at the bottom yet.", false])
+		list.append(["Bottom Shield", "The belly has no shield left, which helps mines and anyone shooting up at it in high flight." if both("Bottom Shield") else "One of two generators hit: the belly shield still works.", both("Bottom Shield")])
 	if lost("Digging"): list.append(["Digging", "Digging cannons are out: it cannot dig craters for the rest of the game.", true])
 	if lost("Infantry"): list.append(["Infantry", "%d of %d boxes hit. Every 4 kill one man riding inside, and losing them all kills the squad and closes the compartment." % [boxes("Infantry"), size_of("Infantry")], dead("Infantry")])
 	return list
@@ -337,8 +337,11 @@ static func bearing(g, c: Vector2i) -> float:
 	return off_nose(g, point(c) - point(g.pos))
 
 static func off_nose(g, way: Vector2) -> float:
+	return off_nose_at(g.facing, way)
+
+static func off_nose_at(facing: int, way: Vector2) -> float:
 	if way == Vector2.ZERO: return 0.0
-	return rad_to_deg(absf(Vector2.from_angle(-PI / 2 + g.facing * PI / 3).angle_to(way)))
+	return rad_to_deg(absf(Vector2.from_angle(-PI / 2 + facing * PI / 3).angle_to(way)))
 
 # Which way one unit sees another. In a shared hex it goes by how the later one came in:
 # it is still on the side it entered from, looking at the one that was there first.
@@ -360,12 +363,22 @@ static func side_hit(target, by) -> String:
 
 # To-hit penalty for shooting at a vehicle where it is now: terrain, crater and smoke all add up.
 static func cover_of(t) -> int:
+	if t.level > 0 or t.falling: return 0 # nothing to hide behind up there
 	if t.fort: return SMOKE if t.smoke.has(t.pos) else 0 # buildings get no help from terrain
 	return COVER.get(t.hex_at(t.pos).terrain, 0) + (HULL_DOWN if t.hull_down else 0) + (SMOKE if t.smoke.has(t.pos) else 0)
 
 # House rule: two squads on the same floor of the same building, close enough to fight inside it.
 static func face_to_face(g, t) -> bool:
 	return g.indoor_fights and g.pos == t.pos and g.floor > 0 and g.floor == t.floor and g.walks() and t.walks() and not g.fort and not t.fort and not g.wheeled and not t.wheeled
+
+# Shooting up at a vehicle in high flight: 0 if this is not that, 1 at one just above the trees, 2 at one flying low.
+# Its belly shield counts, and from below low flight every hit is on the belly too.
+static func from_below(g, t) -> int:
+	return t.level if t.level > g.level else 0
+
+# Where a hit from below lands on a vehicle at tree-top height: the belly on 7 or less, range added to the die.
+static func belly_hit(below: int, r: int) -> bool:
+	return below == 2 or randi_range(1, 10) + r <= 7
 
 static func base_for(r: int) -> int:
 	return 12 if r <= 1 else 11 if r <= 3 else 10 if r <= 6 else 9 if r <= 10 else 8 if r <= 15 else 7
@@ -410,7 +423,7 @@ func smoke_gun(g, c: Vector2i) -> Dictionary:
 	for w in weapons:
 		if not w.kind in ["gauss", "arty"] or broken(w) or used.has(w.key) or r > w.range: continue
 		if w.mount != "Turret" and bearing(g, c) > 60.5: continue
-		if los(g, g.pos, c, g.floor): return w
+		if los(g, g.pos, c, g.lift()): return w
 	return {}
 
 func has_smoke_gun() -> bool:
@@ -567,12 +580,15 @@ func solve(g, t, foe) -> Dictionary:
 	# Damaged comms only allow the use of your own paint. Indirect fire needs someone else's.
 	var painted: bool = foe.painted_by.has(self) or (not lost("Comm") and not foe.painted_by.is_empty())
 	var spotted: bool = can_command() and not withdrawing and foe.painted_by.keys().any(func(p): return p != self)
-	var direct: bool = r == 0 or los(g, g.pos, t.pos, g.floor, t.floor if t.fort else 0)
-	var factor: int = 0 if painted or foe.both(side + " Shield") else foe.shield[side]
+	var direct: bool = r == 0 or los(g, g.pos, t.pos, g.lift(), t.lift())
+	var below := from_below(g, t)
+	if below == 2: side = "Bottom"
+	var factor: int = 0 if painted else foe.shielding("Bottom" if below > 0 else side)
 	var gun := base - cover - damage
 	var sol := {"range": r, "side": side, "base": base, "cover": cover, "damage": damage, "shield": factor, "gun": gun, "energy": gun - factor, "forward": (r == 0 and foe.squad) or off_nose(g, toward(g, t)) <= 60.5,
 		"painted": painted, "direct": direct, "ok": r <= 20 and (direct or spotted)}
 	sol["spotted"] = spotted
+	sol["below"] = below
 	if g.submerged() or t.submerged():
 		sol.merge({"direct": false, "ok": false, "wet": true}, true)
 	if foe.squad: # neither cover nor shields spoil the aim: cover comes off the casualty roll
@@ -584,7 +600,7 @@ func solve(g, t, foe) -> Dictionary:
 func solve_house(g, c: Vector2i) -> Dictionary:
 	var r := distance(g.pos, c)
 	var need: int = base_for(r) - boxes("Targeting")
-	var direct: bool = g.buildings.has(c) and not g.submerged() and (r == 0 or los(g, g.pos, c, g.floor, g.buildings[c].standing))
+	var direct: bool = g.buildings.has(c) and not g.submerged() and (r == 0 or los(g, g.pos, c, g.lift(), g.buildings[c].standing))
 	return {"range": r, "side": "building", "base": base_for(r), "cover": 0, "damage": boxes("Targeting"), "shield": FORT_SHIELD if g.screened(c) else 0, "gun": need, "energy": need - (FORT_SHIELD if g.screened(c) else 0), "forward": r == 0 or bearing(g, c) <= 60.5,
 		"painted": false, "direct": direct, "ok": direct and r <= 20, "spotted": false, "house": true, "moved": false}
 
@@ -753,7 +769,8 @@ func fire(g, t, foe, shell: String, part := "") -> Array[String]:
 	if shell == "AP": list = list.filter(func(w): return w.kind == "ap")
 	if list.is_empty(): return ["No weapon bears at range %d." % sol.range]
 	var side: String = sol.side
-	if randi_range(1, 10) <= (7 if t.hull_down else 3): side = "Turret"
+	if sol.below > 0: side = "Bottom" if belly_hit(sol.below, sol.range) else side
+	elif randi_range(1, 10) <= (7 if t.hull_down else 3): side = "Turret"
 	if foe.squad: side = "infantry"
 	if foe.fort != null: side = "installation"
 	var log: Array[String] = ["Range %d, location %s" % [sol.range, side]]

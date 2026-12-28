@@ -14,7 +14,7 @@ var platoon: Array = [] # platoon number within its side, for each unit
 var kinds: Array = [] # vehicle type of each tank, as named in data/vehicles.json
 var yours := 3 # units 0 to yours - 1 are yellow, the rest are red; vehicles come before squads on each side
 var total := 6
-const UNDO = ["pos", "facing", "velocity", "grounded", "thrust", "vp", "straight", "moved", "still", "acted", "braked", "path", "hull_down", "dug", "floor", "road_run", "road_bonus", "under", "shun", "came", "arrived", "gate", "lane", "clearing"]
+const UNDO = ["pos", "facing", "velocity", "grounded", "thrust", "vp", "straight", "moved", "still", "acted", "braked", "path", "level", "rose", "hull_down", "dug", "floor", "road_run", "road_bonus", "under", "shun", "came", "arrived", "gate", "lane", "clearing"]
 var tanks: Array = []
 var units: Array = []
 var histories: Array = []
@@ -182,6 +182,7 @@ func _ready() -> void:
 			units[n].sees = observed.bind(0 if n < yours else 1)
 			units[n].others_at = foot_at
 		t.indoor_fights = battle.get("house", {}).get("indoor", false)
+		t.high_flight = battle.get("house", {}).get("flight", false)
 		if garrison.has(n): t.floor = garrison[n]
 		if kinds[n].begins_with("Installation"):
 			units[n].fort = ground.buildings[homes[n]]
@@ -511,7 +512,7 @@ func _exit_tree() -> void:
 # Crews on foot and units that are running do not count.
 func holding() -> int:
 	if zone.is_empty(): return -1
-	var there := [0, 1].map(func(side): return fighters(side).any(func(n): return tanks[n].pos in zone and units[n].broke_on == 0))
+	var there := [0, 1].map(func(side): return fighters(side).any(func(n): return tanks[n].pos in zone and tanks[n].level == 0 and units[n].broke_on == 0))
 	return -1 if there[0] == there[1] else 0 if there[0] else 1
 
 # Destroyed by an explosion or a Vehicle Destroyed hit; a dead crew alone does not count. Squads count at five dead.
@@ -592,7 +593,7 @@ func aboard(n: int) -> bool:
 
 # Can anyone on this side see the hex and report it?
 func observed(c: Vector2i, side: int) -> bool:
-	return alive(side).any(func(n): return units[n].can_command() and not units[n].veiled and units[n].hiding == 0 and not units[n].withdrawing and not tanks[n].submerged() and Combat.los(tanks[n], tanks[n].pos, c, tanks[n].floor))
+	return alive(side).any(func(n): return units[n].can_command() and not units[n].veiled and units[n].hiding == 0 and not units[n].withdrawing and not tanks[n].submerged() and Combat.los(tanks[n], tanks[n].pos, c, tanks[n].lift()))
 
 # Every squad on foot in a hex and what its cover takes off a casualty roll. Mortar bombs do not take sides.
 func foot_at(c: Vector2i) -> Array:
@@ -619,7 +620,7 @@ func ride_for(s: int) -> Array:
 	var full := false
 	for n in alive(0 if s < yours else 1):
 		var v = tanks[n]
-		if units[n].squad or v.pos != t.pos or v.velocity != 0 or v.has_moved() or v.submerged() or units[n].withdrawing: continue
+		if units[n].squad or v.pos != t.pos or v.velocity != 0 or v.has_moved() or v.submerged() or v.level > 0 or units[n].withdrawing: continue
 		var on := riders(n)
 		if not on.any(func(r): return not units[r].outside) and not n in officer and units[n].spec.infantry and not units[n].dead("Infantry"): return [n, false]
 		if not on.any(func(r): return units[r].outside): return [n, true]
@@ -646,7 +647,7 @@ func mount(s: int) -> void:
 func can_dismount(s: int) -> bool:
 	if not aboard(s): return false
 	var n: int = units[s].riding
-	return present(n) and tanks[n].velocity == 0 and not tanks[n].submerged() and not units[n].withdrawing and (tanks[n].hex_at(tanks[n].pos).terrain != "Lake" or not tanks[n].hex_at(tanks[n].pos).roads.is_empty())
+	return present(n) and tanks[n].velocity == 0 and tanks[n].level == 0 and not tanks[n].submerged() and not units[n].withdrawing and (tanks[n].hex_at(tanks[n].pos).terrain != "Lake" or not tanks[n].hex_at(tanks[n].pos).roads.is_empty())
 
 func dismount(s: int) -> void:
 	var n: int = units[s].riding
@@ -658,6 +659,52 @@ func dismount(s: int) -> void:
 	tanks[s].hull_down = tanks[s].crater_free(tanks[s].pos)
 	tanks[s].vp = 0 # no walking this turn
 	report.append("%s dismounts from %s" % [names[s], names[n]])
+
+# Bounce packs let a squad jump from a vehicle in high flight at any point of its move: to the ground, or onto a roof.
+func why_no_jump(n: int, roof: bool) -> String:
+	var t = tanks[n]
+	if riders(n).is_empty(): return "Nobody aboard."
+	if t.level == 0: return "Squads jump from tree-top or low-altitude flight."
+	if units[n].withdrawing: return "Not while withdrawing."
+	if roof and not g.buildings.has(t.pos): return "No building here."
+	if not roof and t.hex_at(t.pos).terrain == "Lake" and t.hex_at(t.pos).roads.is_empty(): return "Not into a lake."
+	return ""
+
+func jump(n: int, roof: bool, then: Callable) -> void:
+	var s: int = riders(n)[0]
+	var t = tanks[s]
+	unveil(n)
+	units[s].riding = -1
+	units[s].outside = false
+	t.riding = false
+	t.pos = tanks[n].pos
+	t.facing = tanks[n].facing
+	t.floor = g.buildings[t.pos].standing if roof else 0
+	t.hull_down = false
+	t.vp = 0
+	t.gate = -1
+	t.lane = {}
+	if s < yours: done[s] = true
+	else: red_queue.erase(s) # that was its move
+	if n < yours: histories[n].clear() # they are not coming back up
+	report.append("%s jumps from %s%s" % [names[s], names[n], " onto a roof, floor %d" % t.floor if roof else " at %d,%d" % [t.pos.x, t.pos.y]])
+	t.falling = not roof # Opportunity Fire catches it in the open
+	entered(s, func():
+		t.falling = false
+		if not roof: t.hull_down = present(s) and t.crater_free(t.pos)
+		then.call())
+
+# Red lets a squad go as it passes over somewhere useful.
+func red_jump(n: int) -> bool:
+	if n < yours or tanks[n].level == 0: return false
+	for s in riders(n).slice(0, 1):
+		var near: int = marks(0).map(func(y): return Combat.distance(tanks[y].pos, tanks[n].pos)).reduce(func(a, b): return mini(a, b), 99)
+		if near > (12 if units[s].mortars else 6) and not in_zone(n): continue
+		var roof: bool = g.buildings.has(tanks[n].pos) and g.buildings[tanks[n].pos].turret == null
+		if why_no_jump(n, roof) != "": continue
+		jump(n, roof, next_act)
+		return true
+	return false
 
 # After damage to vehicle n: men in the compartment, and escapes from a wreck.
 func check_riders(n: int) -> void:
@@ -1043,7 +1090,7 @@ func pick(from: int, choices: Array) -> int:
 		if u.withdrawing: score -= 25
 		if u.crew: score -= 150
 		if u.fort != null: score -= 45 # hard to hurt, and it is not going anywhere
-		if Combat.los(tanks[from], tanks[from].pos, tanks[n].pos, tanks[from].floor, tanks[n].floor) or (phase == "fire" and units[from].solve(tanks[from], tanks[n], u).ok and Combat.distance(tanks[from].pos, tanks[n].pos) <= 6): score += 100
+		if Combat.los(tanks[from], tanks[from].pos, tanks[n].pos, tanks[from].lift(), tanks[n].lift()) or (phase == "fire" and units[from].solve(tanks[from], tanks[n], u).ok and Combat.distance(tanks[from].pos, tanks[n].pos) <= 6): score += 100
 		if score > top:
 			top = score
 			best = n
@@ -1137,11 +1184,14 @@ func next_red() -> void:
 	elif units[red_unit].withdrawing: red_plan = AI.retreat(t)
 	else: red_plan = {} if units[red_unit].out.has("Driver") else AI.plan(t, tanks[focus], units[red_unit], units[focus], AI.route_to_shot(t, tanks[focus], units[red_unit], units[focus]) if quiet[red_unit] > 4 and t.goal.is_empty() else {})
 	if red_plan.is_empty():
-		t.end_turn(true)
+		t.end_turn(t.level == 0)
 		settle()
 		next_red()
 		return
 	if t.thrust == 0 and t.can_lift() and (quiet[red_unit] > 2 or units[red_unit].withdrawing): t.accelerate() # weak ones rise first
+	if red_plan.has("climb"):
+		t.shift_level(red_plan.climb)
+		report.append("%s %s to %s" % [names[red_unit], "climbs" if red_plan.climb > 0 else "drops", Rules.LEVELS[t.level]])
 	for i in red_plan.gain: t.accelerate()
 	next_act()
 
@@ -1160,6 +1210,7 @@ func leave_field(n: int) -> void:
 
 func next_act() -> void:
 	var t = tanks[red_unit]
+	if not units[red_unit].destroyed and not t.gone and red_jump(red_unit): return
 	if t.adrift() and not red_plan.get("drift", false): red_plan = drift_plan(t) # lost its driver on the way
 	while not red_plan.path.is_empty() and not t.immobile and not units[red_unit].destroyed:
 		var from: Vector2i = t.pos
@@ -1192,7 +1243,7 @@ func wants_ambush(n: int) -> bool:
 # Red lets its infantry off once there is something within missile range to use it on.
 func red_dismount(n: int) -> void:
 	for s in riders(n):
-		if can_dismount(s) and (in_zone(n) or marks(0).any(func(y): return Combat.distance(tanks[y].pos, tanks[n].pos) <= (15 if units[s].mortars else 6) and Combat.los(tanks[n], tanks[n].pos, tanks[y].pos, 0, tanks[y].floor))): dismount(s)
+		if can_dismount(s) and (in_zone(n) or marks(0).any(func(y): return Combat.distance(tanks[y].pos, tanks[n].pos) <= (15 if units[s].mortars else 6) and Combat.los(tanks[n], tanks[n].pos, tanks[y].pos, 0, tanks[y].lift()))): dismount(s)
 
 # Blow a crater in the vehicle's own hex. It clears any smoke there.
 func dig(n: int) -> String:
@@ -1203,6 +1254,7 @@ func dig(n: int) -> String:
 	elif units[n].lost("Digging"): why = "Digging cannons are out."
 	elif units[n].charges == 0: why = "No digging charges left."
 	elif t.immobile or t.driver_out: why = "Cannot drive into a crater."
+	elif t.level > 0: why = "Come down to normal flight first."
 	elif t.hex_at(t.pos).terrain == "Lake": why = "Cannot dig in a lake."
 	elif t.crater_free(t.pos): why = "Free crater here already."
 	if why != "": return why
@@ -1332,6 +1384,7 @@ func apply(n: int) -> void:
 
 func end_move(ground: bool) -> void:
 	var busy: bool = g.acted or g.dug or g.moved > 0 or not histories[sel].is_empty() # read before the turn is wrapped up
+	if g.rose != 0: report.append("%s %s to %s" % [names[sel], "climbs" if g.rose > 0 else "drops", Rules.LEVELS[g.level]])
 	g.end_turn(ground)
 	if units[sel].veiled and (busy or stirred(sel)): unveil(sel)
 	done[sel] = true
@@ -1396,7 +1449,7 @@ func toggle_watch() -> void:
 	elif not units[sel].big_gun().is_empty(): g.log_text = "Artillery cannot use Opportunity Fire."
 	elif not still_to_move(1):
 		g.log_text = "Red has nothing left to move."
-	elif g.velocity != 0 or g.acted or g.moved > 0 or g.dug or aboard(sel) or g.submerged():
+	elif g.velocity != 0 or g.acted or g.moved > 0 or g.dug or g.rose != 0 or aboard(sel) or g.submerged():
 		g.log_text = "Not after moving or digging."
 	else:
 		overwatch[sel] = true
@@ -1643,7 +1696,7 @@ func cannot_lob(n: int, c: Vector2i, kind: String) -> String:
 	if r == 0: return "Not at its own hex."
 	if r > 20: return "Out of range (20)."
 	if kind == "HELL" and r < 6: return "HELL rounds need 6 hexes or more."
-	if not Combat.los(tanks[n], tanks[n].pos, c, tanks[n].floor, g.buildings[c].standing if g.buildings.has(c) else 0): return "No line of sight."
+	if not Combat.los(tanks[n], tanks[n].pos, c, tanks[n].lift(), g.buildings[c].standing if g.buildings.has(c) else 0): return "No line of sight."
 	if units[n].withdrawing and not seen(1 if n < yours else 0).any(func(t): return tanks[t].pos == c and units[n].may_fire_at(t)): return "It may only fire at units that attacked it."
 	return ""
 
@@ -1679,7 +1732,7 @@ func gun_value(n: int, kind: String, c: Vector2i) -> float:
 			if kind in ["HAFE-I", "HELL"] and r <= 2: sum -= 90.0 if r <= 1 else 14.0
 			continue
 		match kind:
-			"HAFE-I": if r <= 1: sum += 45.0 if not u.squad else 25.0 if tanks[t].floor == 0 else 12.0
+			"HAFE-I": if r <= 1 and tanks[t].level < 2: sum += 45.0 if not u.squad else 25.0 if tanks[t].floor == 0 else 12.0
 			"HELL": if r == 0: sum += 45.0 if u.squad else ["Front", "Right", "Left", "Stern", "Front"].reduce(func(s, side): return s + 0.45 * maxi(0, 100 - 10 * u.shielding(side)), 0.0)
 			"GLAD": if r == 0 and not u.squad: sum = maxf(sum, 8.0 * maxi(1, glad_need(t, "Stern", units[n].gun_need())))
 	return sum * (1.0 if kind == "GLAD" else Combat.chance(units[n].gun_need()) / 100.0)
@@ -2198,7 +2251,7 @@ func spotting(side: int) -> Dictionary:
 		if m.kind == "GLAD" or m.has("need") or m.has("gun") or out.has(m.hex): continue # ships need no spotter
 		for n in alive(side):
 			if units[n].veiled or n in out.values() or n in painters or not units[n].can_command() or units[n].withdrawing or units[n].hiding > 0 or tanks[n].submerged(): continue
-			if Combat.los(tanks[n], tanks[n].pos, m.hex, tanks[n].floor):
+			if Combat.los(tanks[n], tanks[n].pos, m.hex, tanks[n].lift()):
 				out[m.hex] = n
 				break
 	return out
@@ -2300,6 +2353,7 @@ func feet_at(c: Vector2i) -> Array:
 # HAFE-I in one hex: ten points on every facing but the bottom, ten on every floor, and casualties.
 func blast(c: Vector2i) -> void:
 	for n in vehicles_at(c):
+		if tanks[n].level == 2: continue # too high to feel it
 		units[n].account()
 		for side in Combat.SIDES:
 			if side != "Bottom": units[n].pound(side, 10)
@@ -2355,6 +2409,7 @@ func rattle(h: Vector2i) -> void:
 func drop(n: int) -> void:
 	var t = tanks[n]
 	if t.walks() or t.grounded: return
+	t.level = 0 # the book counts only its velocity here
 	units[n].pound("Bottom", t.grounding_damage())
 	t.velocity = 0
 	t.grounded = true
@@ -2499,7 +2554,7 @@ func heading(n: int) -> Vector2i:
 
 func shell_worth(kind: String, c: Vector2i) -> float:
 	var sum := 0.0
-	var seen: bool = alive(1).any(func(n): return units[n].can_command() and Combat.los(tanks[n], tanks[n].pos, c, tanks[n].floor))
+	var seen: bool = alive(1).any(func(n): return units[n].can_command() and Combat.los(tanks[n], tanks[n].pos, c, tanks[n].lift()))
 	for n in range(total):
 		var u = units[n]
 		if not present(n) or aboard(n) or u.crew or (n < yours and u.veiled): continue
@@ -2576,7 +2631,7 @@ func red_smoke() -> void:
 		var taken := 0.0
 		var given := 0.0
 		for y in seen(0):
-			if not Combat.los(tanks[n], tanks[n].pos, tanks[y].pos, 0, tanks[y].floor): continue
+			if not Combat.los(tanks[n], tanks[n].pos, tanks[y].pos, 0, tanks[y].lift()): continue
 			var hurt: float = units[y].expected(units[y].solve(tanks[y], tanks[n], units[n]))
 			taken += hurt
 			given = maxf(given, units[n].expected(units[n].solve(tanks[n], tanks[y], units[y])))
@@ -2881,6 +2936,16 @@ func key(code: int) -> void:
 				why = "Crater dug: " + ("Space to dig in." if g.grounded and g.velocity == 0 and not g.acted else "G to ground in it.")
 			g.log_text = why
 			return
+		if not g.walks() and code in [KEY_M, KEY_B]:
+			var no := why_no_jump(sel, code == KEY_B)
+			if no != "": g.log_text = no
+			else:
+				var from_above := sel
+				jump(from_above, code == KEY_B, func(): select(from_above))
+			return
+		if code == KEY_G and g.level > 0:
+			g.log_text = "Come down to normal flight first (-)."
+			return
 		var risk := "" if code == confirm else grounding_risk(code)
 		warning = risk
 		confirm = code if risk != "" else -1
@@ -2904,9 +2969,11 @@ func key(code: int) -> void:
 			KEY_LEFT: g.turn(-1)
 			KEY_RIGHT: g.turn(1)
 			KEY_U: g.dive()
+			KEY_EQUAL, KEY_PLUS, KEY_KP_ADD: g.shift_level(1)
+			KEY_MINUS, KEY_KP_SUBTRACT: g.shift_level(-1)
 			KEY_X: g.toggle_crater()
 		if g.rolled: histories[sel].clear() # a piloting roll stands
-		elif code in [KEY_W, KEY_S, KEY_B, KEY_UP, KEY_LEFT, KEY_RIGHT, KEY_U, KEY_X] and snapshot() != before:
+		elif code in [KEY_W, KEY_S, KEY_B, KEY_UP, KEY_LEFT, KEY_RIGHT, KEY_U, KEY_X, KEY_EQUAL, KEY_PLUS, KEY_KP_ADD, KEY_MINUS, KEY_KP_SUBTRACT] and snapshot() != before:
 			if g.pos != from and not g.laid.is_empty(): before["uncut"] = g.laid
 			histories[sel].append(before)
 		if g.pos != from: tell_cutting(sel)
@@ -2984,6 +3051,10 @@ func _draw() -> void:
 		if units[n].veiled:
 			draw_string_outline(font, center(tanks[n].pos) + Vector2(-45, 34), "HIDDEN", HORIZONTAL_ALIGNMENT_CENTER, 90, 11, 4, Color.BLACK)
 			draw_string(font, center(tanks[n].pos) + Vector2(-45, 34), "HIDDEN", HORIZONTAL_ALIGNMENT_CENTER, 90, 11, Color("a8e0a0"))
+		if tanks[n].level > 0:
+			var tag: String = ["", "TREE-TOP", "LOW ALTITUDE"][tanks[n].level]
+			draw_string_outline(font, board.label_point(n) + Vector2(-50, -20), tag, HORIZONTAL_ALIGNMENT_CENTER, 100, 11, 4, Color.BLACK)
+			draw_string(font, board.label_point(n) + Vector2(-50, -20), tag, HORIZONTAL_ALIGNMENT_CENTER, 100, 11, Color("9fd8ff"))
 		if is_leader(n): draw_star(board.label_point(n) + Vector2(-32, 22), Color("ffd84a") if in_command(0 if n < yours else 1) else Color("8a8a8a"))
 		if units[n].broke_on > 0:
 			var flag := "WITHDRAWING" if units[n].withdrawing else "BROKEN"
@@ -3044,9 +3115,10 @@ func _draw() -> void:
 		draw_string(font, at, flag, HORIZONTAL_ALIGNMENT_CENTER, 160, 13, side_color(held_by))
 	if open.armor: draw_armor(font)
 	if open.log: draw_log(font)
-	var help: String = {"oppfire": "%s entered hex %d,%d: F fire (%s, A changes), Space hold" % [names[target], tanks[target].pos.x, tanks[target].pos.y, loaded()],"vulcan": "VULCAN, once per turn: 0 none, %s per missile. Attackers still to fire on %s: %d" % [", ".join(range(1, units[sel].vulcan.size()).map(func(i): return "%d (%d%%)" % [i, Combat.chance(units[sel].vulcan[i])])), names[sel], later_attackers(sel)] if phase == "vulcan" else "","paint": "PAINT %s > %s (range %d): F paint, Space skip%s, T or click to retarget" % [names[sel], names[target], Combat.distance(g.pos, tanks[target].pos), " (then it can spot for artillery)" if due(0, round_no).any(func(m): return not m.has("need")) else ""],"shift": shift_help(), "thor": "THOR JAVELINS, %d of 3 aimed: click any Red vehicle or building, more than once if you like. Backspace undo, A aims the rest for me, Space drops them" % javelins.size(), "hide": "HIDE %s: click a hex within %d of the objective. Left/Right: turn, W/S: floor, T: next unit, Backspace: undo, A: hide the rest for me, Space: done" % [names[sel], Setup.HIDE_REACH], "lay": "HIDE MINES: click hexes 3 or more from Red units, click again to remove. A: place the rest for me, Backspace: undo, Space: start", "init": "You won the roll. Space: move second. 1: move first instead" + (" (chosen: Space to start)" if early else "") if first_side == 1 else "Press Space to start movement", "lead": "LEADERSHIP: 0-%d points off your initiative roll, Space for all. Every 3 kept: delay or advance a platoon" % maxi(0, advantage()), "held": "F: move the held platoon now. Space: keep waiting", "results": smoke_help(),"move": "INSTALLATION %s: O stands watch for Opportunity Fire, Space: done. It cannot move. %s or click" % [names[sel], "1-%d" % numbered()] if g.fort else "WITHDRAW %s off your edge: %sUp, Left/Right turn, Space end, Backspace undo, A let it drive itself, %s or click" % [names[sel], "" if g.walks() else "W/S speed (set to full thrust), ", "1-%d" % numbered()] if units[sel].withdrawing and not aboard(sel) else "MOVE %s: W/S speed, Up, Left/Right, %s, G ground, Space end, Backspace undo, O opp. fire, I squads, %s or click" % [names[sel], ("U come up" if g.under else "U stay under water") if g.submerged() or g.was_under else ("X use the crater" if g.shun else "X stay out of the crater") if g.craters.has(g.pos) and not g.hull_down else "D dig crater" + (", K gear %s" % ("off" if g.gear else "on") if units[sel].engineer() else ""), "1-%d" % numbered()] if not g.walks() else "DRIVE %s: Up forward, Left/Right turn freely, S back up one hex instead, Space end, Backspace undo, O opp. fire, I squads, %s or click" % [names[sel], "1-%d" % numbered()] if g.wheeled else ("%s: M dismount, Space stay aboard" % names[sel] if aboard(sel) else ("INSIDE %s: W/S up or down a floor, B leave, O opp. fire, Space stay here, Backspace undo" if g.floor > 0 else "CREW %s: Left/Right face, Up walk one hex, instead: M mount, B enter a building here, V hide. Space end, Backspace undo" if units[sel].crew else "SQUAD %s: Left/Right face, Up walk (3 points), instead: M mount, B enter a building here, V hide, O opp. fire. Space end, Backspace undo") % names[sel]),
+	var help: String = {"oppfire": "%s entered hex %d,%d: F fire (%s, A changes), Space hold" % [names[target], tanks[target].pos.x, tanks[target].pos.y, loaded()],"vulcan": "VULCAN, once per turn: 0 none, %s per missile. Attackers still to fire on %s: %d" % [", ".join(range(1, units[sel].vulcan.size()).map(func(i): return "%d (%d%%)" % [i, Combat.chance(units[sel].vulcan[i])])), names[sel], later_attackers(sel)] if phase == "vulcan" else "","paint": "PAINT %s > %s (range %d): F paint, Space skip%s, T or click to retarget" % [names[sel], names[target], Combat.distance(g.pos, tanks[target].pos), " (then it can spot for artillery)" if due(0, round_no).any(func(m): return not m.has("need")) else ""],"shift": shift_help(), "thor": "THOR JAVELINS, %d of 3 aimed: click any Red vehicle or building, more than once if you like. Backspace undo, A aims the rest for me, Space drops them" % javelins.size(), "hide": "HIDE %s: click a hex within %d of the objective. Left/Right: turn, W/S: floor, T: next unit, Backspace: undo, A: hide the rest for me, Space: done" % [names[sel], Setup.HIDE_REACH], "lay": "HIDE MINES: click hexes 3 or more from Red units, click again to remove. A: place the rest for me, Backspace: undo, Space: start", "init": "You won the roll. Space: move second. 1: move first instead" + (" (chosen: Space to start)" if early else "") if first_side == 1 else "Press Space to start movement", "lead": "LEADERSHIP: 0-%d points off your initiative roll, Space for all. Every 3 kept: delay or advance a platoon" % maxi(0, advantage()), "held": "F: move the held platoon now. Space: keep waiting", "results": smoke_help(),"move": "INSTALLATION %s: O stands watch for Opportunity Fire, Space: done. It cannot move. %s or click" % [names[sel], "1-%d" % numbered()] if g.fort else "WITHDRAW %s off your edge: %sUp, Left/Right turn, Space end, Backspace undo, A let it drive itself, %s or click" % [names[sel], "" if g.walks() else "W/S speed (set to full thrust), ", "1-%d" % numbered()] if units[sel].withdrawing and not aboard(sel) else ("MOVE %s: W/S speed, Up, Left/Right, " + ("+/- height, " + ("M jump, B jump to roof, " if g.level > 0 and not riders(sel).is_empty() else "") if g.high_flight else "") + "%s, G ground, Space end, Backspace undo, O opp. fire, I squads, %s or click") % [names[sel], ("U come up" if g.under else "U stay under water") if g.submerged() or g.was_under else ("X use the crater" if g.shun else "X stay out of the crater") if g.craters.has(g.pos) and not g.hull_down else "D dig crater" + (", K gear %s" % ("off" if g.gear else "on") if units[sel].engineer() else ""), "1-%d" % numbered()] if not g.walks() else "DRIVE %s: Up forward, Left/Right turn freely, S back up one hex instead, Space end, Backspace undo, O opp. fire, I squads, %s or click" % [names[sel], "1-%d" % numbered()] if g.wheeled else ("%s: M dismount, Space stay aboard" % names[sel] if aboard(sel) else ("INSIDE %s: W/S up or down a floor, B leave, O opp. fire, Space stay here, Backspace undo" if g.floor > 0 else "CREW %s: Left/Right face, Up walk one hex, instead: M mount, B enter a building here, V hide. Space end, Backspace undo" if units[sel].crew else "SQUAD %s: Left/Right face, Up walk (3 points), instead: M mount, B enter a building here, V hide, O opp. fire. Space end, Backspace undo") % names[sel]),
 		"fire": gun_help() if laying() else split_help() if divided() else "CONCEALED %s > %s (range %d): F show itself and fire (%s), V show itself, Space stay hidden, T or click to retarget" % [names[sel], names[target], Combat.distance(g.pos, tanks[target].pos), loaded()] if units[sel].hiding == 2 else ("FIRE %s > building %d,%d (range %d): F fire (%s, A changes), Space hold, B next building, T back to units" % [names[sel], bombard.x, bombard.y, Combat.distance(g.pos, bombard), loaded()] if bombard != Vector2i.ZERO else "FIRE %s > %s%s (range %d): F fire (%s, A changes), Space hold, T or click to retarget, B buildings%s" % [names[sel], names[target], "'s building" if indoors(target) and not Combat.face_to_face(g, tanks[target]) else "", Combat.distance(g.pos, tanks[target].pos), loaded(), "" if units[sel].squad or units[sel].missiles_left() == 0 else ", M missiles stay on this one"]),
 		"over": "GAME OVER: R to play again, Esc for the menu"}[phase]
+	if phase == "move" and g.level > 0: help = help.replace("D dig crater, ", "").replace("G ground, ", "") # neither works up there
 	draw_rect(Rect2(10, 784, 1040, 16), Color("1c2230"))
 	draw_string(font, Vector2(16, 796), help + (". Tab: armor. F4: panels" if phase in ["move", "fire", "results", "vulcan", "shift"] or units[sel].squad else ". Tab: armor. F4: panels. Camera: right-drag, middle-drag, wheel, Q/E, C"), HORIZONTAL_ALIGNMENT_LEFT, 1040, 12)
 	zones = []
@@ -3193,6 +3265,7 @@ func draw_tooltip(font: Font) -> void:
 	var step := range(6).filter(func(d): return Rules.neighbor(g.pos, d) == c)
 	if step.is_empty():
 		if g.walks(): lines.append("Terrain: closed" if h.terrain == "Lake" else "Terrain: %d movement (before slope)" % maxi(Rules.FOOT_COST[h.terrain], 2 if not h.edges.is_empty() else 0))
+		elif g.level > 0: lines.append("Flying over it: 1 VP, speed limit %s" % ("75" if g.level == 2 else "20, plus slopes"))
 		else: lines.append("Terrain: %d VP, speed limit %d (before slope)" % [Rules.TERRAIN[h.terrain][1], Rules.TERRAIN[h.terrain][0]])
 	else:
 		var info := g.entry(g.pos, c, step[0])
@@ -3201,7 +3274,7 @@ func draw_tooltip(font: Font) -> void:
 		elif info.get("barred", false): lines.append("From %s: closed under water" % names[sel])
 		else: lines.append("From %s: %d VP, speed limit %d%s%s" % [names[sel], info.cost, info.limit, ", cut path" if info.get("trail", false) else ", road" if info.road else "", rise])
 	var r := Combat.distance(g.pos, c)
-	var seen: bool = r == 0 or Combat.los(g, g.pos, c, g.floor)
+	var seen: bool = r == 0 or Combat.los(g, g.pos, c, g.lift())
 	lines.append("Range %d from %s, line of sight %s" % [r, names[sel], "clear" if seen else "BLOCKED"])
 	for n in total:
 		if tanks[n].pos != c or n == sel or aboard(n) or unseen(n) or (units[n].squad and (units[n].destroyed or units[n].gone)): continue
@@ -3212,7 +3285,7 @@ func draw_tooltip(font: Font) -> void:
 			if units[n].veiled: state += " HIDDEN"
 			if units[n].broke_on > 0: state += " WITHDRAWING"
 		if units[n].squad: lines.append("%s%s  %d men, %s%s" % [title(n), state, units[n].men, units[n].heavy_text(), ", inside, floor %d" % tanks[n].floor if tanks[n].floor > 0 else ", in foxholes" if tanks[n].hull_down else ""])
-		else: lines.append("%s%s  %s" % [title(n), state, "turret, armor %d" % (100 - units[n].hits.get("Turret", {}).size()) if units[n].fort != null else "ground vehicle, %s" % ("cannot move" if tanks[n].immobile or tanks[n].halted else "%d movement" % tanks[n].max_thrust) if units[n].ground else "velocity %d%s" % [tanks[n].velocity, ", UNDERWATER" if tanks[n].submerged() else ""]])
+		else: lines.append("%s%s  %s" % [title(n), state, "turret, armor %d" % (100 - units[n].hits.get("Turret", {}).size()) if units[n].fort != null else "ground vehicle, %s" % ("cannot move" if tanks[n].immobile or tanks[n].halted else "%d movement" % tanks[n].max_thrust) if units[n].ground else "velocity %d%s" % [tanks[n].velocity, ", UNDERWATER" if tanks[n].submerged() else ", " + Rules.LEVELS[tanks[n].level] if tanks[n].level > 0 else ""]])
 		if not units[n].squad and not riders(n).is_empty(): lines.append("Carrying " + ", ".join(riders(n).map(func(r): return names[r])))
 		if not units[n].destroyed and units[n].broke_on == 0 and units[n].fort == null: lines.append("Morale: holds on %d or less" % mini(9, morale_number(n)))
 		if n < yours or units[n].destroyed: continue
@@ -3232,13 +3305,13 @@ func draw_tooltip(font: Font) -> void:
 			lines.append("Base %d, targeting damage -%d, casualty roll -%d" % [sol.base, sol.damage, sol.die_less])
 			lines.append_array(weapon_lines(sol))
 			continue
-		lines.append("Hits a floor by die roll, or the turret above %d" % units[n].fort.standing if units[n].fort != null else "Hits their %s armor (turret on 1-%d)" % [sol.side, 7 if tanks[n].hull_down else 3])
+		lines.append("Hits a floor by die roll, or the turret above %d" % units[n].fort.standing if units[n].fort != null else "Hits their bottom armor" if sol.below == 2 else "Hits their bottom armor on %d or less, otherwise %s" % [7 - sol.range, sol.side.to_lower()] if sol.below == 1 and sol.range < 7 else "Hits their %s armor" % sol.side.to_lower() if sol.below == 1 else "Hits their %s armor (turret on 1-%d)" % [sol.side, 7 if tanks[n].hull_down else 3])
 		lines.append("Base %d, cover -%d, targeting damage -%d" % [sol.base, sol.cover, sol.damage])
 		var why: Array = []
 		if tanks[n].hull_down: why.append("hull down 2")
 		if g.smoke.has(c): why.append("smoke 2")
 		if not why.is_empty(): lines.append("Cover includes " + ", ".join(why))
-		lines.append("No shields" if units[n].ground and units[n].fort == null else "Shield -%d (%s)" % [sol.shield, "target is painted" if sol.painted else "not cannons"])
+		lines.append("No shields" if units[n].ground and units[n].fort == null else "Shield -%d (%s)" % [sol.shield, "target is painted" if sol.painted else "its bottom shield, not cannons" if sol.below > 0 else "not cannons"])
 		if not sol.direct: lines.append("Indirect fire: missiles only")
 		lines.append_array(weapon_lines(sol))
 	var size := Vector2(340, lines.size() * 16 + 10)
@@ -3444,7 +3517,7 @@ func draw_card(font: Font) -> void:
 	var put := func(x: float, row: int, text: String, color: Color = Color.WHITE):
 		draw_string(font, Vector2(x, 727 + row * 16), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, color)
 
-	var state: String = "DESTROYED" if u.destroyed else ("underwater" if g.submerged() else "hull down" if g.hull_down else ("cannot move" if g.immobile or g.halted else "ground vehicle") if u.ground else "grounded" if g.grounded else "drifting" if g.adrift() else "hovering")
+	var state: String = "DESTROYED" if u.destroyed else ("underwater" if g.submerged() else "hull down" if g.hull_down else ("cannot move" if g.immobile or g.halted else "ground vehicle") if u.ground else "grounded" if g.grounded else "drifting" if g.adrift() else Rules.LEVELS[g.level] if g.level > 0 else "hovering")
 	if u.fort != null: state = "DESTROYED" if u.destroyed else "shields up" if u.fort.gen else "SHIELDS DOWN"
 	if sel in officer: state += ", naval officer" + ("" if officer_up(0) else " out")
 	put.call(18, 0, "%s, %s" % [title(sel), state], bad if u.destroyed else Color("ffe066"))
