@@ -1,0 +1,15 @@
+# Godot's import cache: rebuilt when the project is opened
+.godot/
+*.tmp
+
+# Exported builds
+/build/
+export_credentials.cfg
+
+# Blender backups
+*.blend1
+*.blend2
+
+# System files
+.DS_Store
+Thumbs.db

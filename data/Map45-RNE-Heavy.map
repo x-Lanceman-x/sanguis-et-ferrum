@@ -1,0 +1,1474 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CenturionMap>
+  <Name>Centurion Map 2</Name>
+  <DefaultTerrain>Clear</DefaultTerrain>
+  <Version>1</Version>
+  <Width>26</Width>
+  <Height>15</Height>
+  <MapHexes>
+    <MapHex>
+      <Coordinate>4,1</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>6,1</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>12,1</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>13,1</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Rivers>
+        <RiverEdge>1</RiverEdge>
+        <RiverEdge>4</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>14,1</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>18,1</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>20,1</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>2,2</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>3,2</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>4,2</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>5,2</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>7,2</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>10,2</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>11,2</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>12,2</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>13,2</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Rivers>
+        <RiverEdge>1</RiverEdge>
+        <RiverEdge>4</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>14,2</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>15,2</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>16,2</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>17,2</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>18,2</Coordinate>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>19,2</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>4</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>20,2</Coordinate>
+      <Elevation>4</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>21,2</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>22,2</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>23,2</Coordinate>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>24,2</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>2,3</Coordinate>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>3,3</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>4,3</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>5,3</Coordinate>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>6,3</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>7,3</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>8,3</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>9,3</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>10,3</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>11,3</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>12,3</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>13,3</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Rivers>
+        <RiverEdge>1</RiverEdge>
+        <RiverEdge>4</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>14,3</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>15,3</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>16,3</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>17,3</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>18,3</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>19,3</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>4</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>20,3</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>21,3</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>22,3</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>23,3</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>24,3</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>25,3</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>26,3</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>1,4</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>3,4</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>4,4</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>5,4</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>4</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>6,4</Coordinate>
+      <Elevation>5</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>7,4</Coordinate>
+      <Elevation>4</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>8,4</Coordinate>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>9,4</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>10,4</Coordinate>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>11,4</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>12,4</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>13,4</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Rivers>
+        <RiverEdge>1</RiverEdge>
+        <RiverEdge>4</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>14,4</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>15,4</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>16,4</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>17,4</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>18,4</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>19,4</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>20,4</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>21,4</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>22,4</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>23,4</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>24,4</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>25,4</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>26,4</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>1,5</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>3,5</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>4,5</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>5,5</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>5</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>6,5</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>4</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>7,5</Coordinate>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>8,5</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>9,5</Coordinate>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>10,5</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>11,5</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>12,5</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>13,5</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Rivers>
+        <RiverEdge>1</RiverEdge>
+        <RiverEdge>4</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>14,5</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>15,5</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>16,5</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>17,5</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>18,5</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>19,5</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>20,5</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>21,5</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>22,5</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>23,5</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>24,5</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>25,5</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>26,5</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>3,6</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>4,6</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>5,6</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>4</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>6,6</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>7,6</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>8,6</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>9,6</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>10,6</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>11,6</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>12,6</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>13,6</Coordinate>
+      <Rivers>
+        <RiverEdge>1</RiverEdge>
+        <RiverEdge>4</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>14,6</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>15,6</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>16,6</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>17,6</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>18,6</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>21,6</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>22,6</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>25,6</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>26,6</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>2,7</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>3,7</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>4,7</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>5,7</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>6,7</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>7,7</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>8,7</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>9,7</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>12,7</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Rivers>
+        <RiverEdge>2</RiverEdge>
+        <RiverEdge>5</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>13,7</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Rivers>
+        <RiverEdge>1</RiverEdge>
+        <RiverEdge>5</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>14,7</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>15,7</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>16,7</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>17,7</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>18,7</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>19,7</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>22,7</Coordinate>
+      <Rivers>
+        <RiverEdge>2</RiverEdge>
+        <RiverEdge>5</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>23,7</Coordinate>
+      <Rivers>
+        <RiverEdge>3</RiverEdge>
+        <RiverEdge>5</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>24,7</Coordinate>
+      <Rivers>
+        <RiverEdge>3</RiverEdge>
+        <RiverEdge>6</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>26,7</Coordinate>
+      <Rivers>
+        <RiverEdge>2</RiverEdge>
+        <RiverEdge>5</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>2,8</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>3,8</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>4,8</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>5,8</Coordinate>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>6,8</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>7,8</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>8,8</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>9,8</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>10,8</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Rivers>
+        <RiverEdge>2</RiverEdge>
+        <RiverEdge>5</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>11,8</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Rivers>
+        <RiverEdge>2</RiverEdge>
+        <RiverEdge>5</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>12,8</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>13,8</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>14,8</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>15,8</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>16,8</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>17,8</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>18,8</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>20,8</Coordinate>
+      <Rivers>
+        <RiverEdge>2</RiverEdge>
+        <RiverEdge>5</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>21,8</Coordinate>
+      <Rivers>
+        <RiverEdge>2</RiverEdge>
+        <RiverEdge>5</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>22,8</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>24,8</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>25,8</Coordinate>
+      <Rivers>
+        <RiverEdge>2</RiverEdge>
+        <RiverEdge>6</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>26,8</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>1,9</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>2,9</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>3,9</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>4,9</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>5,9</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>6,9</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>7,9</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>9,9</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Rivers>
+        <RiverEdge>2</RiverEdge>
+        <RiverEdge>4</RiverEdge>
+      </Rivers>
+    </MapHex>
+    <MapHex>
+      <Coordinate>10,9</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>11,9</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>12,9</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>13,9</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>14,9</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>15,9</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>16,9</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>17,9</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>18,9</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>19,9</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>21,9</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>22,9</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>23,9</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>24,9</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>26,9</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>2,10</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>3,10</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>4,10</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>5,10</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>6,10</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>7,10</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>8,10</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>9,10</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>10,10</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>11,10</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>12,10</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>13,10</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>14,10</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>15,10</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>17,10</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>18,10</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>20,10</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>21,10</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>22,10</Coordinate>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>23,10</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>24,10</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>26,10</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>2,11</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>3,11</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>4,11</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>5,11</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>6,11</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>8,11</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>9,11</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>10,11</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>11,11</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>12,11</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>13,11</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>14,11</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>16,11</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>17,11</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>18,11</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>19,11</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>20,11</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>21,11</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>22,11</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>5</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>23,11</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>24,11</Coordinate>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>1,12</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>2,12</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>3,12</Coordinate>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>4,12</Coordinate>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>5,12</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>6,12</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>8,12</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>9,12</Coordinate>
+      <Terrain>Lake</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>10,12</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>11,12</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>12,12</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>13,12</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>14,12</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>15,12</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>16,12</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>17,12</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>18,12</Coordinate>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>19,12</Coordinate>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>20,12</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>5</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>21,12</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>5</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>22,12</Coordinate>
+      <Elevation>5</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>23,12</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>24,12</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>25,12</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>1,13</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>2,13</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>3,13</Coordinate>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>4,13</Coordinate>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>5,13</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>6,13</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>7,13</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>8,13</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>9,13</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>10,13</Coordinate>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>11,13</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>12,13</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>13,13</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>14,13</Coordinate>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>15,13</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>16,13</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>17,13</Coordinate>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>18,13</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>19,13</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>4</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>20,13</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>21,13</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>22,13</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>23,13</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>24,13</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>1,14</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>2,14</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>3,14</Coordinate>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>4,14</Coordinate>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>5,14</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>6,14</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>7,14</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>8,14</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>9,14</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>10,14</Coordinate>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>11,14</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>12,14</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>14,14</Coordinate>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>15,14</Coordinate>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>16,14</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>17,14</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>3</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>18,14</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>19,14</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>2</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>20,14</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>21,14</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>22,14</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>23,14</Coordinate>
+      <Terrain>Light Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>24,14</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>25,14</Coordinate>
+      <Terrain>Light Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>26,14</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>3,15</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>4,15</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>5,15</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+    <MapHex>
+      <Coordinate>9,15</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>10,15</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>11,15</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>13,15</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>14,15</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>15,15</Coordinate>
+      <Terrain>Heavy Woods</Terrain>
+    </MapHex>
+    <MapHex>
+      <Coordinate>25,15</Coordinate>
+      <Elevation>1</Elevation>
+    </MapHex>
+  </MapHexes>
+</CenturionMap>
+

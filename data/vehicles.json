@@ -1,0 +1,3968 @@
+{
+	"Aeneas": {
+		"type": "Light Grav Tank",
+		"mass": 139,
+		"thrust": 8,
+		"points": 9,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 60,
+			"Right": 50,
+			"Left": 50,
+			"Stern": 50,
+			"Bottom": 20,
+			"Turret": 60
+		},
+		"shield": {
+			"Front": 6,
+			"Right": 5,
+			"Left": 5,
+			"Stern": 6,
+			"Bottom": 4
+		},
+		"weapons": [
+			{
+				"name": "100mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "1.5/4 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			}
+		],
+		"hull": "hull_medium",
+		"fit": {
+			"lift": "nacelle_small",
+			"engine": "engine_twin",
+			"turret": "turret_small",
+			"turret/gun": "gun_100",
+			"turret/side_L": [
+				"laser_15",
+				0,
+				-0.01,
+				-0.06
+			],
+			"turret/launch_R": [
+				"tvlg_4",
+				0.015,
+				0.05,
+				0.06
+			],
+			"fin": "fin"
+		}
+	},
+	"Alcibiades": {
+		"type": "Light Grav Tank",
+		"mass": 106,
+		"thrust": 8,
+		"points": 9,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 60,
+			"Right": 50,
+			"Left": 50,
+			"Stern": 60,
+			"Bottom": 20,
+			"Turret": 60
+		},
+		"shield": {
+			"Front": 6,
+			"Right": 5,
+			"Left": 5,
+			"Stern": 5,
+			"Bottom": 2
+		},
+		"weapons": [
+			{
+				"name": "25mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "1.5/5 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "1.5/5 Laser",
+				"mount": "Turret",
+				"key": "turret/side_R"
+			},
+			{
+				"name": "SMLM 1",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "SMLM 1",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_scout",
+		"fit": {
+			"lift": "nacelle_medium",
+			"engine": "engine_twin",
+			"turret": "turret_dome",
+			"turret/gun": "gun_25",
+			"turret/side_L": "laser_15",
+			"turret/side_R": "laser_15",
+			"launch_L": [
+				"smlm_1",
+				-0.001,
+				0.031,
+				0.02
+			],
+			"launch_R": [
+				"smlm_1",
+				0.001,
+				0.031,
+				0.02
+			],
+			"deck": "sensor_mast"
+		}
+	},
+	"Augustus": {
+		"type": "Heavy Grav Tank",
+		"mass": 382,
+		"thrust": 4,
+		"points": 25,
+		"infantry": false,
+		"digging": false,
+		"armor": {
+			"Front": 100,
+			"Right": 100,
+			"Left": 100,
+			"Stern": 100,
+			"Bottom": 70,
+			"Turret": 100
+		},
+		"shield": {
+			"Front": 9,
+			"Right": 8,
+			"Left": 8,
+			"Stern": 9,
+			"Bottom": 7
+		},
+		"weapons": [
+			{
+				"name": "200mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "7.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "7.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_R"
+			},
+			{
+				"name": "Vulcan-4",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "100mm",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Hull 1",
+				"key": "launch_L#2"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Hull 2",
+				"key": "launch_R#2"
+			}
+		],
+		"hull": "hull_heavy",
+		"fit": {
+			"lift": "nacelle_large",
+			"engine": "engine_triple",
+			"turret": "turret_large",
+			"turret/gun": "gun_200",
+			"turret/side_L": "laser_75",
+			"turret/side_R": "laser_75",
+			"turret/roof_R": "vulcan_4",
+			"launch_L": [
+				"gun_100",
+				0.038,
+				-0.014,
+				-0.62
+			],
+			"launch_L#2": [
+				"tvlg_4",
+				0.004,
+				0.029,
+				0.02
+			],
+			"launch_R": [
+				"tvlg_4",
+				-0.007,
+				0.024,
+				-0.12
+			],
+			"launch_R#2": [
+				"smlm_2",
+				-0.04,
+				0.019,
+				0.18
+			],
+			"turret/mast": "sensor_mast"
+		}
+	},
+	"Bakh Matha": {
+		"type": "Heavy Grav Tank",
+		"mass": 419,
+		"thrust": 3,
+		"points": 30,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 100,
+			"Right": 100,
+			"Left": 100,
+			"Stern": 100,
+			"Bottom": 80,
+			"Turret": 100
+		},
+		"shield": {
+			"Front": 9,
+			"Right": 9,
+			"Left": 9,
+			"Stern": 9,
+			"Bottom": 9
+		},
+		"weapons": [
+			{
+				"name": "7.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_R"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "Vulcan-4",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "200mm",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "7.5/6 Laser",
+				"mount": "Hull 1",
+				"key": "launch_L#2"
+			},
+			{
+				"name": "7.5/6 Laser",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_heavy",
+		"fit": {
+			"lift": "nacelle_medium",
+			"engine": "engine_twin",
+			"turret": "turret_large",
+			"turret/gun": "laser_75",
+			"turret/side_L": "laser_50",
+			"turret/side_R": "laser_50",
+			"turret/roof_L": "laser_ap",
+			"turret/roof_R": "vulcan_4",
+			"launch_L": [
+				"gun_200",
+				0.038,
+				-0.014,
+				-0.62
+			],
+			"launch_L#2": [
+				"laser_75",
+				0.021,
+				0.004,
+				-0.34
+			],
+			"launch_R": [
+				"laser_75",
+				-0.082,
+				-0.041,
+				-0.76
+			],
+			"fin": "fin",
+			"turret/mast": "sensor_dish"
+		}
+	},
+	"Bata Revo (Wolverine)": {
+		"type": "Light Grav Tank",
+		"mass": 137,
+		"thrust": 8,
+		"points": 9,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 60,
+			"Right": 40,
+			"Left": 40,
+			"Stern": 40,
+			"Bottom": 20,
+			"Turret": 60
+		},
+		"shield": {
+			"Front": 6,
+			"Right": 4,
+			"Left": 4,
+			"Stern": 5,
+			"Bottom": 3
+		},
+		"weapons": [
+			{
+				"name": "100mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "TVLG 2",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "TVLG 2",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_carrier",
+		"fit": {
+			"lift": "nacelle_small",
+			"engine": "engine_twin",
+			"turret": "turret_small",
+			"turret/gun": "gun_100",
+			"turret/launch_R": [
+				"tvlg_4",
+				0.015,
+				0.05,
+				0.06
+			],
+			"turret/roof_L": "laser_ap",
+			"launch_L": [
+				"tvlg_2",
+				-0.001,
+				0.031,
+				0.02
+			],
+			"launch_R": [
+				"tvlg_2",
+				0.001,
+				0.031,
+				0.02
+			],
+			"deck": "intake"
+		}
+	},
+	"Bit Nak Val (Catapult)": {
+		"type": "Medium Grav Tank",
+		"mass": 269,
+		"thrust": 4,
+		"points": 15,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 80,
+			"Right": 60,
+			"Left": 60,
+			"Stern": 60,
+			"Bottom": 40,
+			"Turret": 80
+		},
+		"shield": {
+			"Front": 7,
+			"Right": 6,
+			"Left": 6,
+			"Stern": 7,
+			"Bottom": 4
+		},
+		"weapons": [
+			{
+				"name": "200mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_L"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "TVLG 6",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "TVLG 6",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_medium",
+		"fit": {
+			"lift": "nacelle_large",
+			"engine": "engine_twin",
+			"turret": "turret_medium",
+			"turret/gun": "gun_200",
+			"turret/launch_R": [
+				"smlm_2",
+				0.015,
+				0.05,
+				0.077
+			],
+			"turret/launch_L": [
+				"smlm_2",
+				-0.015,
+				0.05,
+				0.077
+			],
+			"turret/roof_L": "laser_ap",
+			"launch_L": [
+				"tvlg_6",
+				0.002,
+				0.03,
+				0.02
+			],
+			"launch_R": [
+				"tvlg_6",
+				-0.002,
+				0.03,
+				0.02
+			],
+			"deck": "stowage"
+		}
+	},
+	"Chktal Nor (Graceful Death)": {
+		"type": "Light Grav Tank",
+		"mass": 167,
+		"thrust": 6,
+		"points": 11,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 60,
+			"Right": 50,
+			"Left": 50,
+			"Stern": 50,
+			"Bottom": 40,
+			"Turret": 60
+		},
+		"shield": {
+			"Front": 7,
+			"Right": 5,
+			"Left": 5,
+			"Stern": 6,
+			"Bottom": 2
+		},
+		"weapons": [
+			{
+				"name": "TVLG 4",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "150mm",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "1.5/5 Laser",
+				"mount": "Hull 1",
+				"key": "launch_L#2"
+			},
+			{
+				"name": "1.5/5 Laser",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_lance",
+		"fit": {
+			"lift": "nacelle_medium",
+			"engine": "engine_twin",
+			"turret": "turret_missile",
+			"turret/launch_R": "tvlg_4",
+			"launch_L": [
+				"gun_150",
+				0.041,
+				-0.008,
+				-0.6
+			],
+			"launch_L#2": [
+				"laser_15",
+				0.01,
+				0.012,
+				-0.32
+			],
+			"launch_R": [
+				"laser_15",
+				-0.079,
+				-0.021,
+				-0.74
+			],
+			"fin": "fin"
+		}
+	},
+	"Constructor": {
+		"type": "Medium Grav Armored Engineer Vehicle",
+		"mass": 307,
+		"thrust": 5,
+		"points": 18,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 80,
+			"Right": 70,
+			"Left": 70,
+			"Stern": 70,
+			"Bottom": 40,
+			"Turret": 60
+		},
+		"shield": {
+			"Front": 6,
+			"Right": 5,
+			"Left": 5,
+			"Stern": 6,
+			"Bottom": 5
+		},
+		"weapons": [
+			{
+				"name": "150mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "50mm",
+				"mount": "Turret",
+				"key": "turret/coax"
+			},
+			{
+				"name": "1.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "Engineering Attachment",
+				"mount": "Hull 1",
+				"key": "front"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			},
+			{
+				"name": "Engineering Attachment",
+				"mount": "Hull 2",
+				"key": "deck"
+			}
+		],
+		"hull": "hull_medium",
+		"fit": {
+			"lift": "skid",
+			"engine": "engine_twin",
+			"turret": "turret_medium",
+			"turret/gun": "gun_150",
+			"turret/coax": "gun_50",
+			"turret/side_L": "laser_30",
+			"launch_L": [
+				"tvlg_4",
+				0.002,
+				0.03,
+				0.02
+			],
+			"front": "engineer_blade",
+			"launch_R": [
+				"tvlg_4",
+				-0.002,
+				0.03,
+				0.02
+			],
+			"deck": "engineer_arm"
+		}
+	},
+	"Crusader": {
+		"type": "Heavy Grav Tank",
+		"mass": 431,
+		"thrust": 3,
+		"points": 25,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 100,
+			"Right": 100,
+			"Left": 100,
+			"Stern": 100,
+			"Bottom": 80,
+			"Turret": 100
+		},
+		"shield": {
+			"Front": 9,
+			"Right": 9,
+			"Left": 9,
+			"Stern": 9,
+			"Bottom": 9
+		},
+		"weapons": [
+			{
+				"name": "MDC-12",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "100mm",
+				"mount": "Turret",
+				"key": "turret/coax"
+			},
+			{
+				"name": "1.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "1.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_R"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "200mm",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "TVLG 6",
+				"mount": "Hull 1",
+				"key": "launch_L#2"
+			},
+			{
+				"name": "TVLG 6",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_heavy",
+		"fit": {
+			"lift": "nacelle_large",
+			"engine": "engine_triple",
+			"turret": "turret_large",
+			"turret/gun": "mdc_12",
+			"turret/coax": "gun_100",
+			"turret/side_L": [
+				"laser_30",
+				0,
+				-0.01,
+				-0.095
+			],
+			"turret/side_R": [
+				"laser_30",
+				0,
+				-0.01,
+				-0.095
+			],
+			"turret/launch_R": [
+				"smlm_2",
+				0.015,
+				0.05,
+				0.095
+			],
+			"launch_L": [
+				"gun_200",
+				0.038,
+				-0.014,
+				-0.62
+			],
+			"launch_L#2": [
+				"tvlg_6",
+				0.004,
+				0.029,
+				0.02
+			],
+			"launch_R": [
+				"tvlg_6",
+				-0.004,
+				0.029,
+				0.02
+			],
+			"fin": "fin",
+			"turret/mast": "sensor_mast"
+		}
+	},
+	"Deliverer": {
+		"type": "Heavy Grav Tank",
+		"mass": 404,
+		"thrust": 4,
+		"points": 24,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 100,
+			"Right": 100,
+			"Left": 100,
+			"Stern": 100,
+			"Bottom": 70,
+			"Turret": 100
+		},
+		"shield": {
+			"Front": 9,
+			"Right": 8,
+			"Left": 8,
+			"Stern": 9,
+			"Bottom": 6
+		},
+		"weapons": [
+			{
+				"name": "50mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "7.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "Vulcan-4",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "200mm",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "1.5/6 Laser",
+				"mount": "Hull 1",
+				"key": "launch_L#2"
+			},
+			{
+				"name": "1.5/6 Laser",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			},
+			{
+				"name": "TVLG 6",
+				"mount": "Hull 2",
+				"key": "launch_R#2"
+			}
+		],
+		"hull": "hull_heavy",
+		"fit": {
+			"lift": "skid",
+			"engine": "engine_triple",
+			"turret": "turret_medium",
+			"turret/gun": "gun_50",
+			"turret/side_L": [
+				"laser_75",
+				0,
+				-0.01,
+				-0.077
+			],
+			"turret/launch_R": [
+				"smlm_2",
+				0.015,
+				0.05,
+				0.077
+			],
+			"turret/roof_R": "vulcan_4",
+			"launch_L": [
+				"gun_200",
+				0.038,
+				-0.014,
+				-0.62
+			],
+			"launch_L#2": [
+				"laser_30",
+				0.021,
+				0.004,
+				-0.34
+			],
+			"launch_R": [
+				"laser_30",
+				-0.082,
+				-0.041,
+				-0.76
+			],
+			"launch_R#2": [
+				"tvlg_6",
+				-0.004,
+				0.029,
+				0.02
+			],
+			"deck": "intake",
+			"turret/mast": "sensor_mast"
+		}
+	},
+	"Dominator": {
+		"type": "Heavy Grav Tank",
+		"mass": 267,
+		"thrust": 7,
+		"points": 16,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 100,
+			"Right": 80,
+			"Left": 80,
+			"Stern": 70,
+			"Bottom": 60,
+			"Turret": 100
+		},
+		"shield": {
+			"Front": 9,
+			"Right": 8,
+			"Left": 8,
+			"Stern": 7,
+			"Bottom": 3
+		},
+		"weapons": [
+			{
+				"name": "100mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "Vulcan-3",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "1.5/6 Laser",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Hull 1",
+				"key": "launch_L#2"
+			},
+			{
+				"name": "SMLM 4",
+				"mount": "Hull 1",
+				"key": "launch_L#3"
+			},
+			{
+				"name": "1.5/6 Laser",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Hull 2",
+				"key": "launch_R#2"
+			}
+		],
+		"hull": "hull_medium",
+		"fit": {
+			"lift": "nacelle_large",
+			"engine": "engine_triple",
+			"turret": "turret_medium",
+			"turret/gun": "gun_100",
+			"turret/roof_R": "vulcan_3",
+			"turret/roof_L": "laser_ap",
+			"launch_L": [
+				"laser_30",
+				0.076,
+				-0.03,
+				-0.64
+			],
+			"launch_L#2": [
+				"tvlg_4",
+				0.006,
+				0.025,
+				-0.12
+			],
+			"launch_L#3": [
+				"smlm_4",
+				0.037,
+				0.02,
+				0.18
+			],
+			"launch_R": [
+				"laser_30",
+				-0.076,
+				-0.03,
+				-0.64
+			],
+			"launch_R#2": [
+				"tvlg_4",
+				-0.002,
+				0.03,
+				0.02
+			],
+			"fin": "fin"
+		}
+	},
+	"Eliminator": {
+		"type": "Heavy Grav Tank",
+		"mass": 368,
+		"thrust": 2,
+		"points": 22,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 100,
+			"Right": 100,
+			"Left": 100,
+			"Stern": 100,
+			"Bottom": 100,
+			"Turret": 100
+		},
+		"shield": {
+			"Front": 11,
+			"Right": 10,
+			"Left": 10,
+			"Stern": 9,
+			"Bottom": 9
+		},
+		"weapons": [
+			{
+				"name": "200mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "MDC-12",
+				"mount": "Turret",
+				"key": "turret/coax"
+			},
+			{
+				"name": "Vulcan-4",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "TVLG 12",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Hull 1",
+				"key": "launch_L#2"
+			},
+			{
+				"name": "TVLG 12",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Hull 2",
+				"key": "launch_R#2"
+			}
+		],
+		"hull": "hull_heavy",
+		"fit": {
+			"lift": "nacelle_medium",
+			"engine": "engine_single",
+			"turret": "turret_large",
+			"turret/gun": "gun_200",
+			"turret/coax": "mdc_12",
+			"turret/roof_R": "vulcan_4",
+			"turret/roof_L": "laser_ap",
+			"launch_L": [
+				"tvlg_12",
+				0.007,
+				0.044,
+				-0.12
+			],
+			"launch_L#2": [
+				"smlm_2",
+				0.04,
+				0.019,
+				0.18
+			],
+			"launch_R": [
+				"tvlg_12",
+				-0.007,
+				0.044,
+				-0.12
+			],
+			"launch_R#2": [
+				"smlm_2",
+				-0.04,
+				0.019,
+				0.18
+			],
+			"deck": "stowage"
+		}
+	},
+	"Ferox Rex": {
+		"type": "Heavy Grav Tank",
+		"mass": 441,
+		"thrust": 3,
+		"points": 25,
+		"infantry": true,
+		"digging": true,
+		"armor": {
+			"Front": 100,
+			"Right": 100,
+			"Left": 100,
+			"Stern": 100,
+			"Bottom": 60,
+			"Turret": 100
+		},
+		"shield": {
+			"Front": 9,
+			"Right": 8,
+			"Left": 8,
+			"Stern": 9,
+			"Bottom": 4
+		},
+		"weapons": [
+			{
+				"name": "MDC-12",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "50mm",
+				"mount": "Turret",
+				"key": "turret/coax"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "Vulcan-4",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "200mm",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "7.5/6 Laser",
+				"mount": "Hull 1",
+				"key": "launch_L#2"
+			},
+			{
+				"name": "TVLG 6",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_heavy",
+		"fit": {
+			"lift": "skid",
+			"engine": "engine_triple",
+			"turret": "turret_large",
+			"turret/gun": "mdc_12",
+			"turret/coax": "gun_50",
+			"turret/roof_L": "laser_ap",
+			"turret/roof_R": "vulcan_4",
+			"launch_L": [
+				"gun_200",
+				0.038,
+				-0.014,
+				-0.62
+			],
+			"launch_L#2": [
+				"laser_75",
+				0.021,
+				0.004,
+				-0.34
+			],
+			"launch_R": [
+				"tvlg_6",
+				-0.004,
+				0.029,
+				0.02
+			],
+			"fin": "fin"
+		}
+	},
+	"Horatius": {
+		"type": "Medium Grav Tank",
+		"mass": 273,
+		"thrust": 6,
+		"points": 17,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 80,
+			"Right": 60,
+			"Left": 60,
+			"Stern": 60,
+			"Bottom": 40,
+			"Turret": 80
+		},
+		"shield": {
+			"Front": 7,
+			"Right": 6,
+			"Left": 6,
+			"Stern": 7,
+			"Bottom": 4
+		},
+		"weapons": [
+			{
+				"name": "50mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "3/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "Vulcan-2",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "150mm",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			}
+		],
+		"hull": "hull_carrier",
+		"fit": {
+			"lift": "nacelle_large",
+			"engine": "engine_twin",
+			"turret": "turret_medium",
+			"turret/gun": "gun_50",
+			"turret/side_L": [
+				"laser_30",
+				0,
+				-0.01,
+				-0.077
+			],
+			"turret/launch_R": [
+				"smlm_2",
+				0.015,
+				0.05,
+				0.077
+			],
+			"turret/roof_L": "laser_ap",
+			"turret/roof_R": "vulcan_2",
+			"launch_L": [
+				"gun_150",
+				0.02,
+				-0.01,
+				-0.3
+			],
+			"deck": "stowage"
+		}
+	},
+	"Hydarnis": {
+		"type": "Medium Grav Tank",
+		"mass": 197,
+		"thrust": 6,
+		"points": 11,
+		"infantry": true,
+		"digging": true,
+		"armor": {
+			"Front": 90,
+			"Right": 80,
+			"Left": 80,
+			"Stern": 80,
+			"Bottom": 50,
+			"Turret": 90
+		},
+		"shield": {
+			"Front": 8,
+			"Right": 8,
+			"Left": 8,
+			"Stern": 8,
+			"Bottom": 6
+		},
+		"weapons": [
+			{
+				"name": "100mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "Vulcan-3",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "SMLM 1",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			},
+			{
+				"name": "SMLM 1",
+				"mount": "Hull 2",
+				"key": "launch_R#2"
+			}
+		],
+		"hull": "hull_carrier",
+		"fit": {
+			"lift": "nacelle_medium",
+			"engine": "engine_twin",
+			"turret": "turret_medium",
+			"turret/gun": "gun_100",
+			"turret/roof_L": "laser_ap",
+			"turret/roof_R": "vulcan_3",
+			"launch_L": [
+				"smlm_1",
+				-0.001,
+				0.031,
+				0.02
+			],
+			"launch_R": [
+				"tvlg_4",
+				-0.003,
+				0.024,
+				-0.12
+			],
+			"launch_R#2": [
+				"smlm_1",
+				0.005,
+				0.039,
+				0.18
+			],
+			"fin": "fin"
+		}
+	},
+	"Hypaspis": {
+		"type": "Medium Grav Armored Personnel Carrier",
+		"mass": 191,
+		"thrust": 6,
+		"points": 13,
+		"infantry": true,
+		"digging": true,
+		"armor": {
+			"Front": 90,
+			"Right": 80,
+			"Left": 80,
+			"Stern": 80,
+			"Bottom": 50,
+			"Turret": 90
+		},
+		"shield": {
+			"Front": 8,
+			"Right": 8,
+			"Left": 8,
+			"Stern": 8,
+			"Bottom": 6
+		},
+		"weapons": [
+			{
+				"name": "7.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "TVLG 6",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_L"
+			},
+			{
+				"name": "Vulcan-4",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_carrier",
+		"fit": {
+			"lift": "nacelle_medium",
+			"engine": "engine_twin",
+			"turret": "turret_dome",
+			"turret/gun": "laser_75",
+			"turret/launch_R": [
+				"tvlg_6",
+				0.015,
+				0.05,
+				0.07
+			],
+			"turret/launch_L": [
+				"smlm_2",
+				-0.015,
+				0.05,
+				0.07
+			],
+			"turret/roof_R": "vulcan_4",
+			"launch_L": [
+				"laser_ap",
+				0.063,
+				-0.036,
+				-0.44
+			],
+			"launch_R": [
+				"laser_ap",
+				-0.063,
+				-0.036,
+				-0.44
+			],
+			"turret/mast": "sensor_dish"
+		}
+	},
+	"Labienus": {
+		"type": "Medium Grav Armored Personnel Carrier",
+		"mass": 225,
+		"thrust": 6,
+		"points": 13,
+		"infantry": true,
+		"digging": true,
+		"armor": {
+			"Front": 80,
+			"Right": 80,
+			"Left": 80,
+			"Stern": 80,
+			"Bottom": 40,
+			"Turret": 90
+		},
+		"shield": {
+			"Front": 6,
+			"Right": 5,
+			"Left": 5,
+			"Stern": 6,
+			"Bottom": 4
+		},
+		"weapons": [
+			{
+				"name": "100mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "Vulcan-3",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "5/6 Laser",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Hull 2",
+				"key": "launch_R#2"
+			}
+		],
+		"hull": "hull_medium",
+		"fit": {
+			"lift": "nacelle_medium",
+			"engine": "engine_single",
+			"turret": "turret_medium",
+			"turret/gun": "gun_100",
+			"turret/launch_R": [
+				"tvlg_4",
+				0.015,
+				0.05,
+				0.077
+			],
+			"turret/roof_L": "laser_ap",
+			"turret/roof_R": "vulcan_3",
+			"launch_L": [
+				"tvlg_4",
+				0.002,
+				0.03,
+				0.02
+			],
+			"launch_R": [
+				"laser_50",
+				-0.076,
+				-0.03,
+				-0.64
+			],
+			"launch_R#2": [
+				"smlm_2",
+				-0.002,
+				0.03,
+				0.02
+			],
+			"fin": "fin",
+			"turret/mast": "sensor_dish"
+		}
+	},
+	"Liberator": {
+		"type": "Medium Grav Tank",
+		"mass": 273,
+		"thrust": 6,
+		"points": 17,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 80,
+			"Right": 70,
+			"Left": 70,
+			"Stern": 70,
+			"Bottom": 40,
+			"Turret": 60
+		},
+		"shield": {
+			"Front": 6,
+			"Right": 5,
+			"Left": 5,
+			"Stern": 6,
+			"Bottom": 5
+		},
+		"weapons": [
+			{
+				"name": "150mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "50mm",
+				"mount": "Turret",
+				"key": "turret/coax"
+			},
+			{
+				"name": "5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "Vulcan-3",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_medium",
+		"fit": {
+			"lift": "nacelle_medium",
+			"engine": "engine_twin",
+			"turret": "turret_medium",
+			"turret/gun": "gun_150",
+			"turret/coax": "gun_50",
+			"turret/side_L": "laser_50",
+			"turret/roof_R": "vulcan_3",
+			"launch_L": [
+				"tvlg_4",
+				0.002,
+				0.03,
+				0.02
+			],
+			"launch_R": [
+				"tvlg_4",
+				-0.002,
+				0.03,
+				0.02
+			],
+			"turret/mast": "sensor_mast"
+		}
+	},
+	"Lupis": {
+		"type": "Light Grav Armored Personnel Carrier",
+		"mass": 90,
+		"thrust": 8,
+		"points": 5,
+		"infantry": true,
+		"digging": true,
+		"armor": {
+			"Front": 60,
+			"Right": 50,
+			"Left": 50,
+			"Stern": 50,
+			"Bottom": 30,
+			"Turret": 60
+		},
+		"shield": {
+			"Front": 5,
+			"Right": 4,
+			"Left": 4,
+			"Stern": 5,
+			"Bottom": 4
+		},
+		"weapons": [
+			{
+				"name": "25mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			}
+		],
+		"hull": "hull_carrier",
+		"fit": {
+			"lift": "nacelle_small",
+			"engine": "engine_single",
+			"turret": "turret_dome",
+			"turret/gun": "gun_25",
+			"turret/launch_R": [
+				"smlm_2",
+				0.015,
+				0.05,
+				0.07
+			],
+			"deck": "stowage"
+		}
+	},
+	"Nah Tikal (Viper)": {
+		"type": "Light Grav Armored Personnel Carrier",
+		"mass": 90,
+		"thrust": 8,
+		"points": 5,
+		"infantry": true,
+		"digging": true,
+		"armor": {
+			"Front": 50,
+			"Right": 40,
+			"Left": 40,
+			"Stern": 40,
+			"Bottom": 20,
+			"Turret": 50
+		},
+		"shield": {
+			"Front": 5,
+			"Right": 4,
+			"Left": 4,
+			"Stern": 5,
+			"Bottom": 4
+		},
+		"weapons": [
+			{
+				"name": "25mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "TVLG 2",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "TVLG 2",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_scout",
+		"fit": {
+			"lift": "nacelle_small",
+			"engine": "engine_single",
+			"turret": "turret_small",
+			"turret/gun": "gun_25",
+			"turret/launch_R": [
+				"smlm_2",
+				0.015,
+				0.05,
+				0.06
+			],
+			"launch_L": [
+				"tvlg_2",
+				-0.001,
+				0.031,
+				0.02
+			],
+			"launch_R": [
+				"tvlg_2",
+				0.001,
+				0.031,
+				0.02
+			],
+			"fin": "fin"
+		}
+	},
+	"Nisus": {
+		"type": "Light Grav Tank",
+		"mass": 129,
+		"thrust": 9,
+		"points": 9,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 50,
+			"Right": 40,
+			"Left": 40,
+			"Stern": 40,
+			"Bottom": 20,
+			"Turret": 40
+		},
+		"shield": {
+			"Front": 5,
+			"Right": 4,
+			"Left": 4,
+			"Stern": 4,
+			"Bottom": 2
+		},
+		"weapons": [
+			{
+				"name": "50mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "1.5/5 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "TVLG 2",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "TVLG 2",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_lance",
+		"fit": {
+			"lift": "nacelle_small",
+			"engine": "engine_twin",
+			"turret": "turret_small",
+			"turret/gun": "gun_50",
+			"turret/side_L": "laser_15",
+			"launch_L": [
+				"tvlg_2",
+				0.004,
+				0.029,
+				0.02
+			],
+			"launch_R": [
+				"tvlg_2",
+				-0.004,
+				0.029,
+				0.02
+			],
+			"deck": "intake"
+		}
+	},
+	"Octavian": {
+		"type": "Heavy Grav Tank",
+		"mass": 357,
+		"thrust": 3,
+		"points": 21,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 100,
+			"Right": 100,
+			"Left": 100,
+			"Stern": 100,
+			"Bottom": 80,
+			"Turret": 100
+		},
+		"shield": {
+			"Front": 10,
+			"Right": 9,
+			"Left": 9,
+			"Stern": 9,
+			"Bottom": 8
+		},
+		"weapons": [
+			{
+				"name": "150mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "MDC-10",
+				"mount": "Turret",
+				"key": "turret/coax"
+			},
+			{
+				"name": "5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "Vulcan-4",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "TVLG 6",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Hull 1",
+				"key": "launch_L#2"
+			},
+			{
+				"name": "1.5/6 Laser",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			},
+			{
+				"name": "TVLG 6",
+				"mount": "Hull 2",
+				"key": "launch_R#2"
+			}
+		],
+		"hull": "hull_heavy",
+		"fit": {
+			"lift": "nacelle_large",
+			"engine": "engine_twin",
+			"turret": "turret_medium",
+			"turret/gun": "gun_150",
+			"turret/coax": "mdc_10",
+			"turret/side_L": "laser_50",
+			"turret/roof_R": "vulcan_4",
+			"launch_L": [
+				"tvlg_6",
+				0.007,
+				0.024,
+				-0.12
+			],
+			"launch_L#2": [
+				"smlm_2",
+				0.04,
+				0.019,
+				0.18
+			],
+			"launch_R": [
+				"laser_30",
+				-0.082,
+				-0.041,
+				-0.76
+			],
+			"launch_R#2": [
+				"tvlg_6",
+				-0.004,
+				0.029,
+				0.02
+			],
+			"turret/mast": "sensor_dish"
+		}
+	},
+	"Pallas": {
+		"type": "Medium Grav Tank",
+		"mass": 235,
+		"thrust": 7,
+		"points": 15,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 80,
+			"Right": 60,
+			"Left": 60,
+			"Stern": 60,
+			"Bottom": 40,
+			"Turret": 80
+		},
+		"shield": {
+			"Front": 7,
+			"Right": 6,
+			"Left": 6,
+			"Stern": 7,
+			"Bottom": 4
+		},
+		"weapons": [
+			{
+				"name": "25mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "25mm",
+				"mount": "Turret",
+				"key": "turret/gun#2"
+			},
+			{
+				"name": "1.5/5 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "1.5/5 Laser",
+				"mount": "Turret",
+				"key": "turret/side_R"
+			},
+			{
+				"name": "150mm",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_medium",
+		"fit": {
+			"lift": "skid",
+			"engine": "engine_triple",
+			"turret": "turret_dome",
+			"turret/gun": [
+				"gun_25",
+				-0.05,
+				0,
+				0
+			],
+			"turret/gun#2": [
+				"gun_25",
+				0.05,
+				0,
+				0
+			],
+			"turret/side_L": "laser_15",
+			"turret/side_R": "laser_15",
+			"launch_R": [
+				"gun_150",
+				-0.025,
+				-0.005,
+				-0.5
+			],
+			"fin": "fin"
+		}
+	},
+	"Remus": {
+		"type": "Medium Grav Armored Engineer Vehicle",
+		"mass": 165,
+		"thrust": 6,
+		"points": 10,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 90,
+			"Right": 80,
+			"Left": 80,
+			"Stern": 80,
+			"Bottom": 40,
+			"Turret": 90
+		},
+		"shield": {
+			"Front": 8,
+			"Right": 7,
+			"Left": 7,
+			"Stern": 8,
+			"Bottom": 5
+		},
+		"weapons": [
+			{
+				"name": "1.5/4 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Turret",
+				"key": "turret/launch_L"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Turret",
+				"key": "turret/launch_R#2"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "Engineering Attachment",
+				"mount": "Hull 1",
+				"key": "front"
+			},
+			{
+				"name": "Engineering Attachment",
+				"mount": "Hull 2",
+				"key": "deck"
+			}
+		],
+		"hull": "hull_carrier",
+		"fit": {
+			"lift": "skid",
+			"engine": "engine_twin",
+			"turret": "turret_missile",
+			"turret/gun": "laser_15",
+			"turret/launch_R": "smlm_2",
+			"turret/launch_L": "tvlg_4",
+			"turret/launch_R#2": [
+				"tvlg_4",
+				0,
+				0.07,
+				0
+			],
+			"turret/roof_L": "laser_ap",
+			"front": "engineer_blade",
+			"deck": "engineer_arm"
+		}
+	},
+	"Romulus": {
+		"type": "Medium Grav Armored Personnel Carrier",
+		"mass": 169,
+		"thrust": 6,
+		"points": 11,
+		"infantry": true,
+		"digging": true,
+		"armor": {
+			"Front": 90,
+			"Right": 80,
+			"Left": 80,
+			"Stern": 80,
+			"Bottom": 40,
+			"Turret": 90
+		},
+		"shield": {
+			"Front": 8,
+			"Right": 7,
+			"Left": 7,
+			"Stern": 8,
+			"Bottom": 5
+		},
+		"weapons": [
+			{
+				"name": "5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Turret",
+				"key": "turret/launch_L"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Turret",
+				"key": "turret/launch_R#2"
+			},
+			{
+				"name": "Vulcan-3",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			}
+		],
+		"hull": "hull_carrier",
+		"fit": {
+			"lift": "nacelle_medium",
+			"engine": "engine_single",
+			"turret": "turret_medium",
+			"turret/gun": "laser_50",
+			"turret/launch_R": [
+				"smlm_2",
+				0.015,
+				0.05,
+				0.077
+			],
+			"turret/launch_L": [
+				"tvlg_4",
+				-0.015,
+				0.05,
+				0.077
+			],
+			"turret/launch_R#2": [
+				"tvlg_4",
+				0.015,
+				0.125,
+				0.077
+			],
+			"turret/roof_R": "vulcan_3",
+			"turret/roof_L": "laser_ap",
+			"turret/mast": "sensor_mast"
+		}
+	},
+	"Scorpion": {
+		"type": "Medium Grav Tank",
+		"mass": 204,
+		"thrust": 8,
+		"points": 13,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 80,
+			"Right": 60,
+			"Left": 60,
+			"Stern": 60,
+			"Bottom": 40,
+			"Turret": 80
+		},
+		"shield": {
+			"Front": 6,
+			"Right": 5,
+			"Left": 5,
+			"Stern": 6,
+			"Bottom": 5
+		},
+		"weapons": [
+			{
+				"name": "7.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_L"
+			},
+			{
+				"name": "Vulcan-3",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "TVLG 12",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "TVLG 12",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_lance",
+		"fit": {
+			"lift": "nacelle_large",
+			"engine": "engine_twin",
+			"turret": "turret_medium",
+			"turret/gun": "laser_75",
+			"turret/launch_R": [
+				"smlm_2",
+				0.015,
+				0.05,
+				0.077
+			],
+			"turret/launch_L": [
+				"smlm_2",
+				-0.015,
+				0.05,
+				0.077
+			],
+			"turret/roof_R": "vulcan_3",
+			"launch_L": [
+				"tvlg_12",
+				0.004,
+				0.049,
+				0.02
+			],
+			"launch_R": [
+				"tvlg_12",
+				-0.004,
+				0.049,
+				0.02
+			],
+			"turret/mast": "sensor_mast"
+		}
+	},
+	"Seeker": {
+		"type": "Light Grav Tank",
+		"mass": 137,
+		"thrust": 10,
+		"points": 10,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 40,
+			"Right": 30,
+			"Left": 30,
+			"Stern": 20,
+			"Bottom": 10,
+			"Turret": 40
+		},
+		"shield": {
+			"Front": 5,
+			"Right": 4,
+			"Left": 4,
+			"Stern": 4,
+			"Bottom": 2
+		},
+		"weapons": [
+			{
+				"name": "MDC-12",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "25mm",
+				"mount": "Turret",
+				"key": "turret/coax"
+			},
+			{
+				"name": "TVLG 2",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_lance",
+		"fit": {
+			"lift": "nacelle_medium",
+			"engine": "engine_triple",
+			"turret": "turret_dome",
+			"turret/gun": "mdc_12",
+			"turret/coax": "gun_25",
+			"launch_R": [
+				"tvlg_2",
+				-0.004,
+				0.029,
+				0.02
+			],
+			"fin": "fin",
+			"deck": "sensor_mast"
+		}
+	},
+	"Spartius": {
+		"type": "Medium Grav Armored Personnel Carrier",
+		"mass": 189,
+		"thrust": 6,
+		"points": 13,
+		"infantry": true,
+		"digging": true,
+		"armor": {
+			"Front": 80,
+			"Right": 70,
+			"Left": 70,
+			"Stern": 70,
+			"Bottom": 40,
+			"Turret": 80
+		},
+		"shield": {
+			"Front": 7,
+			"Right": 6,
+			"Left": 6,
+			"Stern": 7,
+			"Bottom": 6
+		},
+		"weapons": [
+			{
+				"name": "5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_R"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "TVLG 6",
+				"mount": "Turret",
+				"key": "turret/launch_L"
+			},
+			{
+				"name": "Vulcan-3",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_carrier",
+		"fit": {
+			"lift": "nacelle_large",
+			"engine": "engine_triple",
+			"turret": "turret_medium",
+			"turret/side_L": [
+				"laser_50",
+				0,
+				-0.01,
+				-0.077
+			],
+			"turret/side_R": [
+				"laser_50",
+				0,
+				-0.01,
+				-0.077
+			],
+			"turret/launch_R": [
+				"smlm_2",
+				0.015,
+				0.05,
+				0.077
+			],
+			"turret/launch_L": [
+				"tvlg_6",
+				-0.015,
+				0.05,
+				0.077
+			],
+			"turret/roof_R": "vulcan_3",
+			"launch_L": [
+				"tvlg_4",
+				-0.001,
+				0.031,
+				0.02
+			],
+			"launch_R": [
+				"tvlg_4",
+				0.001,
+				0.031,
+				0.02
+			],
+			"fin": "fin"
+		}
+	},
+	"Trajan": {
+		"type": "Heavy Grav Tank",
+		"mass": 377,
+		"thrust": 4,
+		"points": 24,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 100,
+			"Right": 90,
+			"Left": 90,
+			"Stern": 90,
+			"Bottom": 70,
+			"Turret": 100
+		},
+		"shield": {
+			"Front": 9,
+			"Right": 8,
+			"Left": 8,
+			"Stern": 9,
+			"Bottom": 6
+		},
+		"weapons": [
+			{
+				"name": "7.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "7.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_R"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "Vulcan-4",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/mast"
+			},
+			{
+				"name": "200mm",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "TVLG 12",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_heavy",
+		"fit": {
+			"lift": "nacelle_medium",
+			"engine": "engine_triple",
+			"turret": "turret_large",
+			"turret/side_L": [
+				"laser_75",
+				0,
+				-0.01,
+				-0.095
+			],
+			"turret/side_R": [
+				"laser_75",
+				0,
+				-0.01,
+				-0.095
+			],
+			"turret/launch_R": [
+				"smlm_2",
+				0.015,
+				0.05,
+				0.095
+			],
+			"turret/roof_R": "vulcan_4",
+			"turret/roof_L": "laser_ap",
+			"turret/mast": "laser_ap",
+			"launch_L": [
+				"gun_200",
+				0.038,
+				-0.014,
+				-0.62
+			],
+			"launch_R": [
+				"tvlg_12",
+				-0.004,
+				0.049,
+				0.02
+			],
+			"deck": "intake"
+		}
+	},
+	"Vespasian": {
+		"type": "Light Grav Tank",
+		"mass": 153,
+		"thrust": 7,
+		"points": 10,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 50,
+			"Right": 40,
+			"Left": 40,
+			"Stern": 40,
+			"Bottom": 20,
+			"Turret": 50
+		},
+		"shield": {
+			"Front": 5,
+			"Right": 4,
+			"Left": 4,
+			"Stern": 5,
+			"Bottom": 2
+		},
+		"weapons": [
+			{
+				"name": "150mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			}
+		],
+		"hull": "hull_scout",
+		"fit": {
+			"lift": "nacelle_medium",
+			"engine": "engine_triple",
+			"turret": "turret_medium",
+			"turret/gun": "gun_150",
+			"turret/launch_R": [
+				"tvlg_4",
+				0.015,
+				0.05,
+				0.077
+			],
+			"launch_L": [
+				"laser_ap",
+				0.069,
+				-0.001,
+				-0.44
+			]
+		}
+	},
+	"Vindicator": {
+		"type": "Light Grav Tank",
+		"mass": 142,
+		"thrust": 8,
+		"points": 9,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 60,
+			"Right": 50,
+			"Left": 50,
+			"Stern": 40,
+			"Bottom": 30,
+			"Turret": 60
+		},
+		"shield": {
+			"Front": 6,
+			"Right": 5,
+			"Left": 5,
+			"Stern": 6,
+			"Bottom": 2
+		},
+		"weapons": [
+			{
+				"name": "100mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "1.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "SMLM 1",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			}
+		],
+		"hull": "hull_scout",
+		"fit": {
+			"lift": "skid",
+			"engine": "engine_twin",
+			"turret": "turret_small",
+			"turret/gun": "gun_100",
+			"turret/side_L": "laser_30",
+			"launch_L": [
+				"smlm_1",
+				-0.001,
+				0.031,
+				0.02
+			],
+			"fin": "fin",
+			"deck": "sensor_dish"
+		}
+	},
+	"Clodius": {
+		"type": "Light Ground APC",
+		"drive": "ground",
+		"mass": 36,
+		"thrust": 8,
+		"points": 2,
+		"infantry": true,
+		"digging": false,
+		"armor": {
+			"Front": 30,
+			"Right": 20,
+			"Left": 20,
+			"Stern": 20,
+			"Bottom": 10,
+			"Turret": 40
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "1.5/5 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			}
+		],
+		"hull": "hull_ground_light",
+		"fit": {
+			"track": "track_short",
+			"engine": "rear_ramp",
+			"turret": "turret_small",
+			"turret/gun": "laser_15",
+			"turret/roof_L": "laser_ap",
+			"fin": "smoke_launcher"
+		}
+	},
+	"Hasta": {
+		"type": "Light Ground Tank",
+		"drive": "ground",
+		"mass": 36,
+		"thrust": 8,
+		"points": 2,
+		"infantry": false,
+		"digging": false,
+		"armor": {
+			"Front": 30,
+			"Right": 20,
+			"Left": 20,
+			"Stern": 20,
+			"Bottom": 10,
+			"Turret": 30
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "1.5/5 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			}
+		],
+		"hull": "hull_ground_light",
+		"fit": {
+			"wheel": "wheel_small",
+			"engine": "engine_single",
+			"turret": "turret_small",
+			"turret/gun": "laser_15",
+			"turret/launch_R": [
+				"tvlg_4",
+				0.015,
+				0.05,
+				0.06
+			],
+			"deck": "stowage"
+		}
+	},
+	"Jupiter": {
+		"type": "Light Ground Tank",
+		"drive": "ground",
+		"mass": 38,
+		"thrust": 8,
+		"points": 2,
+		"infantry": false,
+		"digging": false,
+		"armor": {
+			"Front": 40,
+			"Right": 30,
+			"Left": 30,
+			"Stern": 20,
+			"Bottom": 10,
+			"Turret": 30
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "1.5/5 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			}
+		],
+		"hull": "hull_ground_light",
+		"fit": {
+			"track": "track_short",
+			"engine": "engine_twin",
+			"turret": "turret_dome",
+			"turret/gun": "laser_15",
+			"launch_L": [
+				"smlm_2",
+				-0.001,
+				0.03,
+				0.02
+			],
+			"turret/mast": "sensor_dish"
+		}
+	},
+	"Cyclone": {
+		"type": "Light Ground Tank",
+		"drive": "ground",
+		"mass": 38,
+		"thrust": 8,
+		"points": 2,
+		"infantry": false,
+		"digging": false,
+		"armor": {
+			"Front": 30,
+			"Right": 20,
+			"Left": 20,
+			"Stern": 20,
+			"Bottom": 10,
+			"Turret": 30
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "1.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			}
+		],
+		"hull": "hull_ground_light",
+		"fit": {
+			"wheel": "wheel_large",
+			"engine": "engine_twin",
+			"turret": "turret_small",
+			"turret/gun": "laser_30",
+			"turret/launch_R": [
+				"smlm_2",
+				0.015,
+				0.05,
+				0.06
+			],
+			"deck": "intake"
+		}
+	},
+	"Whirlwind": {
+		"type": "Light Ground Tank",
+		"drive": "ground",
+		"mass": 38,
+		"thrust": 8,
+		"points": 1,
+		"infantry": false,
+		"digging": false,
+		"armor": {
+			"Front": 40,
+			"Right": 30,
+			"Left": 30,
+			"Stern": 20,
+			"Bottom": 10,
+			"Turret": 40
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "TVLG 4",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			}
+		],
+		"hull": "hull_ground_light",
+		"fit": {
+			"wheel": "wheel_large",
+			"engine": "engine_twin",
+			"turret": "turret_missile",
+			"turret/launch_R": "tvlg_4",
+			"deck": "intake"
+		}
+	},
+	"Scamp": {
+		"type": "Light Ground Tank",
+		"drive": "ground",
+		"mass": 37,
+		"thrust": 8,
+		"points": 2,
+		"infantry": false,
+		"digging": false,
+		"armor": {
+			"Front": 30,
+			"Right": 20,
+			"Left": 20,
+			"Stern": 20,
+			"Bottom": 10,
+			"Turret": 40
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "1.5/5 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			}
+		],
+		"hull": "hull_ground_medium",
+		"fit": {
+			"wheel": "wheel_small",
+			"engine": "engine_single",
+			"turret": "turret_small",
+			"turret/gun": "laser_15",
+			"turret/launch_R": [
+				"tvlg_4",
+				0.015,
+				0.05,
+				0.06
+			],
+			"turret/mast": "sensor_mast"
+		}
+	},
+	"Aclys": {
+		"type": "Medium Ground APC",
+		"drive": "ground",
+		"mass": 57,
+		"thrust": 6,
+		"points": 2,
+		"infantry": true,
+		"digging": false,
+		"armor": {
+			"Front": 50,
+			"Right": 50,
+			"Left": 50,
+			"Stern": 30,
+			"Bottom": 20,
+			"Turret": 20
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "1.5/1 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_L"
+			},
+			{
+				"name": "1.5/1 Laser",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "1.5/1 Laser",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_ground_carrier",
+		"fit": {
+			"wheel": "wheel_large",
+			"engine": "rear_ramp",
+			"turret": "turret_missile",
+			"turret/gun": "laser_15",
+			"turret/launch_R": "smlm_2",
+			"turret/launch_L": "smlm_2",
+			"launch_L": [
+				"laser_15",
+				0.033,
+				-0.023,
+				-0.4
+			],
+			"launch_R": [
+				"laser_15",
+				-0.033,
+				-0.023,
+				-0.4
+			],
+			"deck": "stowage"
+		}
+	},
+	"Kershaw": {
+		"type": "Medium Ground Tank",
+		"drive": "ground",
+		"mass": 96,
+		"thrust": 6,
+		"points": 3,
+		"infantry": false,
+		"digging": false,
+		"armor": {
+			"Front": 50,
+			"Right": 30,
+			"Left": 30,
+			"Stern": 10,
+			"Bottom": 0,
+			"Turret": 50
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "150mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "Vulcan-1",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			}
+		],
+		"hull": "hull_ground_medium",
+		"fit": {
+			"track": "track_long",
+			"engine": "engine_single",
+			"turret": "turret_large",
+			"turret/gun": "gun_150",
+			"turret/roof_R": "vulcan_1",
+			"deck": "stowage"
+		}
+	},
+	"Vindicta": {
+		"type": "Medium Ground APC",
+		"drive": "ground",
+		"mass": 52,
+		"thrust": 6,
+		"points": 2,
+		"infantry": true,
+		"digging": false,
+		"armor": {
+			"Front": 40,
+			"Right": 30,
+			"Left": 30,
+			"Stern": 30,
+			"Bottom": 20,
+			"Turret": 40
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/mast"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			}
+		],
+		"hull": "hull_ground_light",
+		"fit": {
+			"wheel": "wheel_large",
+			"engine": "rear_ramp",
+			"turret": "turret_dome",
+			"turret/roof_L": "laser_ap",
+			"turret/mast": "laser_ap",
+			"launch_L": [
+				"smlm_2",
+				-0.001,
+				0.03,
+				0.02
+			],
+			"fin": "smoke_launcher"
+		}
+	},
+	"Agitator": {
+		"type": "Medium Ground Tank",
+		"drive": "ground",
+		"mass": 71,
+		"thrust": 6,
+		"points": 5,
+		"infantry": false,
+		"digging": false,
+		"armor": {
+			"Front": 50,
+			"Right": 40,
+			"Left": 40,
+			"Stern": 40,
+			"Bottom": 10,
+			"Turret": 50
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "1.5/4 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "1.5/4 Laser",
+				"mount": "Turret",
+				"key": "turret/side_R"
+			},
+			{
+				"name": "1.5/3 Laser",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			}
+		],
+		"hull": "hull_ground_medium",
+		"fit": {
+			"track": "track_long",
+			"engine": "engine_twin",
+			"turret": "turret_medium",
+			"turret/gun": "laser_50",
+			"turret/side_L": "laser_15",
+			"turret/side_R": "laser_15",
+			"launch_L": [
+				"laser_15",
+				0.04,
+				-0.015,
+				-0.66
+			],
+			"turret/mast": "sensor_mast"
+		}
+	},
+	"Fauchard": {
+		"type": "Medium Ground APC",
+		"drive": "ground",
+		"mass": 76,
+		"thrust": 6,
+		"points": 3,
+		"infantry": true,
+		"digging": false,
+		"armor": {
+			"Front": 50,
+			"Right": 40,
+			"Left": 40,
+			"Stern": 30,
+			"Bottom": 20,
+			"Turret": 30
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "1.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "TVLG 6",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "TVLG 6",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_ground_carrier",
+		"fit": {
+			"track": "track_long",
+			"engine": "rear_ramp",
+			"turret": "turret_medium",
+			"turret/gun": "laser_30",
+			"turret/roof_L": "laser_ap",
+			"launch_L": [
+				"tvlg_6",
+				-0.0,
+				0.031,
+				0.02
+			],
+			"launch_R": [
+				"tvlg_6",
+				0.0,
+				0.031,
+				0.02
+			],
+			"deck": "intake"
+		}
+	},
+	"Harasser": {
+		"type": "Medium Ground APC",
+		"drive": "ground",
+		"mass": 71,
+		"thrust": 6,
+		"points": 4,
+		"infantry": true,
+		"digging": false,
+		"armor": {
+			"Front": 40,
+			"Right": 30,
+			"Left": 30,
+			"Stern": 10,
+			"Bottom": 10,
+			"Turret": 20
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "3/6 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "TVLG 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "1.5/3 Laser",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Hull 1",
+				"key": "launch_L#2"
+			},
+			{
+				"name": "1.5/3 Laser",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Hull 2",
+				"key": "launch_R#2"
+			}
+		],
+		"hull": "hull_ground_carrier",
+		"fit": {
+			"track": "track_long",
+			"engine": "rear_ramp",
+			"turret": "turret_small",
+			"turret/gun": "laser_30",
+			"turret/launch_R": [
+				"tvlg_2",
+				0.015,
+				0.05,
+				0.06
+			],
+			"launch_L": [
+				"laser_15",
+				0.033,
+				-0.023,
+				-0.4
+			],
+			"launch_L#2": [
+				"smlm_2",
+				-0.0,
+				0.031,
+				0.02
+			],
+			"launch_R": [
+				"laser_15",
+				-0.033,
+				-0.023,
+				-0.4
+			],
+			"launch_R#2": [
+				"smlm_2",
+				0.0,
+				0.031,
+				0.02
+			],
+			"fin": "smoke_launcher"
+		}
+	},
+	"Jaguar": {
+		"type": "Medium Ground APC",
+		"drive": "ground",
+		"mass": 68,
+		"thrust": 6,
+		"points": 3,
+		"infantry": true,
+		"digging": false,
+		"armor": {
+			"Front": 50,
+			"Right": 40,
+			"Left": 40,
+			"Stern": 40,
+			"Bottom": 30,
+			"Turret": 50
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "1.5/4 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "1.5/4 Laser",
+				"mount": "Turret",
+				"key": "turret/side_R"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_ground_carrier",
+		"fit": {
+			"track": "track_short",
+			"engine": "rear_ramp",
+			"turret": "turret_medium",
+			"turret/side_L": "laser_15",
+			"turret/side_R": "laser_15",
+			"launch_L": [
+				"tvlg_4",
+				-0.0,
+				0.031,
+				0.02
+			],
+			"launch_R": [
+				"smlm_2",
+				0.0,
+				0.031,
+				0.02
+			],
+			"turret/mast": "sensor_dish"
+		}
+	},
+	"Pilus / Activator": {
+		"type": "Medium Ground APC",
+		"drive": "ground",
+		"mass": 78,
+		"thrust": 6,
+		"points": 2,
+		"infantry": true,
+		"digging": false,
+		"armor": {
+			"Front": 70,
+			"Right": 50,
+			"Left": 50,
+			"Stern": 50,
+			"Bottom": 10,
+			"Turret": 60
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "25mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "Vulcan-1",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "SMLM 1",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			}
+		],
+		"hull": "hull_ground_carrier",
+		"fit": {
+			"wheel": "wheel_large",
+			"engine": "rear_ramp",
+			"turret": "turret_small",
+			"turret/gun": "gun_25",
+			"turret/roof_L": "laser_ap",
+			"turret/roof_R": "vulcan_1",
+			"launch_L": [
+				"smlm_1",
+				-0.0,
+				0.031,
+				0.02
+			],
+			"deck": "sensor_mast"
+		}
+	},
+	"Cestus": {
+		"type": "Heavy Ground Tank",
+		"drive": "ground",
+		"mass": 96,
+		"thrust": 8,
+		"points": 3,
+		"infantry": false,
+		"digging": false,
+		"armor": {
+			"Front": 70,
+			"Right": 60,
+			"Left": 60,
+			"Stern": 50,
+			"Bottom": 30,
+			"Turret": 80
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "1.5/4 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "1.5/3 Laser",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "TVLG 2",
+				"mount": "Hull 1",
+				"key": "launch_L#2"
+			},
+			{
+				"name": "1.5/3 Laser",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			},
+			{
+				"name": "TVLG 2",
+				"mount": "Hull 2",
+				"key": "launch_R#2"
+			}
+		],
+		"hull": "hull_ground_heavy",
+		"fit": {
+			"track": "track_long",
+			"engine": "engine_triple",
+			"turret": "turret_medium",
+			"turret/gun": "laser_15",
+			"launch_L": [
+				"laser_15",
+				0.04,
+				-0.019,
+				-0.76
+			],
+			"launch_L#2": [
+				"tvlg_2",
+				-0.0,
+				0.03,
+				0.02
+			],
+			"launch_R": [
+				"laser_15",
+				-0.04,
+				-0.019,
+				-0.76
+			],
+			"launch_R#2": [
+				"tvlg_2",
+				0.0,
+				0.03,
+				0.02
+			],
+			"deck": "intake"
+		}
+	},
+	"Crassus": {
+		"type": "Heavy Ground Tank / Riot Suppression",
+		"drive": "ground",
+		"mass": 100,
+		"thrust": 4,
+		"points": 5,
+		"infantry": false,
+		"digging": false,
+		"armor": {
+			"Front": 70,
+			"Right": 70,
+			"Left": 70,
+			"Stern": 70,
+			"Bottom": 20,
+			"Turret": 70
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "25mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "7.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/side_L"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_ground_heavy",
+		"fit": {
+			"track": "track_wide",
+			"engine": "engine_twin",
+			"turret": "turret_large",
+			"turret/gun": "gun_25",
+			"turret/side_L": "laser_75",
+			"turret/roof_L": "laser_ap",
+			"launch_L": [
+				"tvlg_4",
+				-0.0,
+				0.03,
+				0.02
+			],
+			"launch_R": [
+				"laser_ap",
+				-0.04,
+				-0.009,
+				-0.76
+			],
+			"deck": "stowage"
+		}
+	},
+	"Reginus": {
+		"type": "Heavy Ground Tank",
+		"drive": "ground",
+		"mass": 100,
+		"thrust": 4,
+		"points": 4,
+		"infantry": false,
+		"digging": false,
+		"armor": {
+			"Front": 50,
+			"Right": 30,
+			"Left": 30,
+			"Stern": 40,
+			"Bottom": 10,
+			"Turret": 50
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "100mm",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "1.5/2 Laser",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_ground_heavy",
+		"fit": {
+			"track": "track_wide",
+			"engine": "engine_single",
+			"turret": "turret_medium",
+			"turret/gun": "gun_100",
+			"turret/launch_R": [
+				"tvlg_4",
+				0.015,
+				0.05,
+				0.077
+			],
+			"turret/roof_L": "laser_ap",
+			"launch_L": [
+				"laser_15",
+				0.04,
+				-0.019,
+				-0.76
+			],
+			"launch_R": [
+				"smlm_2",
+				0.0,
+				0.03,
+				0.02
+			],
+			"fin": "smoke_launcher"
+		}
+	},
+	"Stratos": {
+		"type": "Air Defense Vehicle",
+		"drive": "ground",
+		"mass": 84,
+		"thrust": 6,
+		"points": 3,
+		"infantry": false,
+		"digging": false,
+		"armor": {
+			"Front": 60,
+			"Right": 40,
+			"Left": 40,
+			"Stern": 40,
+			"Bottom": 10,
+			"Turret": 60
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "TVLG 6",
+				"mount": "Turret",
+				"key": "turret/launch_L"
+			},
+			{
+				"name": "Vulcan-4",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "MDC-8",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_ground_medium",
+		"fit": {
+			"track": "track_wide",
+			"engine": "engine_twin",
+			"turret": "turret_missile",
+			"turret/launch_R": "smlm_2",
+			"turret/launch_L": "tvlg_6",
+			"turret/roof_R": "vulcan_4",
+			"launch_R": [
+				"mdc_8",
+				0.0,
+				0.03,
+				0.02
+			],
+			"deck": "sensor_dish"
+		}
+	},
+	"Halberd": {
+		"type": "Heavy Ground APC",
+		"drive": "ground",
+		"mass": 90,
+		"thrust": 6,
+		"points": 4,
+		"infantry": true,
+		"digging": false,
+		"armor": {
+			"Front": 70,
+			"Right": 50,
+			"Left": 50,
+			"Stern": 30,
+			"Bottom": 20,
+			"Turret": 20
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "TVLG 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "1.5/6 Laser",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Hull 1",
+				"key": "launch_L#2"
+			},
+			{
+				"name": "1.5/6 Laser",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Hull 2",
+				"key": "launch_R#2"
+			}
+		],
+		"hull": "hull_ground_carrier",
+		"fit": {
+			"track": "track_wide",
+			"engine": "rear_ramp",
+			"turret": "turret_dome",
+			"turret/launch_R": [
+				"tvlg_2",
+				0.015,
+				0.05,
+				0.07
+			],
+			"launch_L": [
+				"laser_30",
+				0.033,
+				-0.023,
+				-0.4
+			],
+			"launch_L#2": [
+				"smlm_2",
+				-0.0,
+				0.031,
+				0.02
+			],
+			"launch_R": [
+				"laser_30",
+				-0.033,
+				-0.023,
+				-0.4
+			],
+			"launch_R#2": [
+				"smlm_2",
+				0.0,
+				0.031,
+				0.02
+			],
+			"deck": "intake"
+		}
+	},
+	"Procurator": {
+		"type": "Heavy Ground Tank",
+		"drive": "ground",
+		"mass": 96,
+		"thrust": 5,
+		"points": 3,
+		"infantry": false,
+		"digging": false,
+		"armor": {
+			"Front": 100,
+			"Right": 100,
+			"Left": 100,
+			"Stern": 100,
+			"Bottom": 100,
+			"Turret": 100
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "1.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "1.5/1 Laser",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "1.5/1 Laser",
+				"mount": "Hull 1",
+				"key": "launch_L#2"
+			},
+			{
+				"name": "1.5/1 Laser",
+				"mount": "Hull 1",
+				"key": "launch_L#3"
+			},
+			{
+				"name": "1.5/1 Laser",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			},
+			{
+				"name": "1.5/1 Laser",
+				"mount": "Hull 2",
+				"key": "launch_R#2"
+			},
+			{
+				"name": "1.5/1 Laser",
+				"mount": "Hull 2",
+				"key": "launch_R#3"
+			}
+		],
+		"hull": "hull_ground_heavy",
+		"fit": {
+			"track": "track_wide",
+			"engine": "engine_single",
+			"turret": "turret_small",
+			"turret/gun": "laser_30",
+			"launch_L": [
+				"laser_15",
+				0.04,
+				-0.019,
+				-0.76
+			],
+			"launch_L#2": [
+				"laser_15",
+				0.04,
+				-0.019,
+				-0.76
+			],
+			"launch_L#3": [
+				"laser_15",
+				0.04,
+				-0.019,
+				-0.76
+			],
+			"launch_R": [
+				"laser_15",
+				-0.04,
+				-0.019,
+				-0.76
+			],
+			"launch_R#2": [
+				"laser_15",
+				-0.04,
+				-0.019,
+				-0.76
+			],
+			"launch_R#3": [
+				"laser_15",
+				-0.04,
+				-0.019,
+				-0.76
+			],
+			"turret/mast": "sensor_mast",
+			"deck": "stowage"
+		}
+	},
+	"Sterling": {
+		"type": "Heavy Ground Tank",
+		"drive": "ground",
+		"mass": 100,
+		"thrust": 4,
+		"points": 6,
+		"infantry": false,
+		"digging": false,
+		"armor": {
+			"Front": 70,
+			"Right": 60,
+			"Left": 60,
+			"Stern": 60,
+			"Bottom": 20,
+			"Turret": 80
+		},
+		"shield": {},
+		"weapons": [
+			{
+				"name": "7.5/6 Laser",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "SMLM 2",
+				"mount": "Turret",
+				"key": "turret/launch_R"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Turret",
+				"key": "turret/roof_L"
+			},
+			{
+				"name": "3/6 Laser",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			},
+			{
+				"name": "TVLG 4",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			}
+		],
+		"hull": "hull_ground_heavy",
+		"fit": {
+			"track": "track_long",
+			"engine": "engine_triple",
+			"turret": "turret_large",
+			"turret/gun": "laser_75",
+			"turret/launch_R": [
+				"smlm_2",
+				0.015,
+				0.05,
+				0.095
+			],
+			"turret/roof_L": "laser_ap",
+			"launch_L": [
+				"laser_30",
+				0.04,
+				-0.019,
+				-0.76
+			],
+			"launch_R": [
+				"tvlg_4",
+				0.0,
+				0.03,
+				0.02
+			],
+			"turret/mast": "sensor_mast"
+		}
+	},
+	"Pompey": {
+		"type": "Grav Artillery Vehicle",
+		"mass": 370,
+		"thrust": 4,
+		"points": 21,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 60,
+			"Right": 50,
+			"Left": 50,
+			"Stern": 50,
+			"Bottom": 50,
+			"Turret": 60
+		},
+		"shield": {
+			"Front": 7,
+			"Right": 6,
+			"Left": 6,
+			"Stern": 6,
+			"Bottom": 2
+		},
+		"weapons": [
+			{
+				"name": "GPE-1A Cannon",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "Vulcan-3",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Hull 2",
+				"key": "launch_R"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			}
+		],
+		"hull": "hull_heavy",
+		"fit": {
+			"lift": "nacelle_medium",
+			"engine": "engine_triple",
+			"turret": "turret_large",
+			"turret/gun": [
+				"gun_howitzer",
+				0,
+				0.01,
+				-0.03,
+				1.9
+			],
+			"turret/roof_R": "vulcan_3",
+			"launch_L": [
+				"laser_ap",
+				0,
+				0.02,
+				0
+			],
+			"launch_R": [
+				"laser_ap",
+				0,
+				0.02,
+				0
+			]
+		}
+	},
+	"Pedden": {
+		"type": "Grav Artillery Piece",
+		"mass": 357,
+		"thrust": 4,
+		"points": 20,
+		"infantry": false,
+		"digging": true,
+		"armor": {
+			"Front": 50,
+			"Right": 40,
+			"Left": 40,
+			"Stern": 50,
+			"Bottom": 20,
+			"Turret": 50
+		},
+		"shield": {
+			"Front": 6,
+			"Right": 5,
+			"Left": 5,
+			"Stern": 5,
+			"Bottom": 3
+		},
+		"weapons": [
+			{
+				"name": "GPA5 Cannon",
+				"mount": "Turret",
+				"key": "turret/gun"
+			},
+			{
+				"name": "Vulcan-4",
+				"mount": "Turret",
+				"key": "turret/roof_R"
+			},
+			{
+				"name": "AP Laser",
+				"mount": "Hull 1",
+				"key": "launch_L"
+			}
+		],
+		"hull": "hull_carrier",
+		"fit": {
+			"lift": "skid",
+			"engine": "engine_twin",
+			"turret": "turret_large",
+			"turret/gun": [
+				"gun_howitzer",
+				0,
+				0.012,
+				-0.02,
+				2.2
+			],
+			"turret/roof_R": "vulcan_4",
+			"launch_L": [
+				"laser_ap",
+				0,
+				0.02,
+				0
+			],
+			"fin": "fin"
+		}
+	}
+}

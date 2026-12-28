@@ -1,0 +1,822 @@
+{
+ "Clodius": {
+  "type": "Light Ground APC",
+  "side": "TOG",
+  "drive": "Tracks (drawing)",
+  "mass": 36,
+  "engine": 300,
+  "mp": 8,
+  "points": 2,
+  "cost": 165500,
+  "infantry": true,
+  "digging": false,
+  "armor": {
+   "Front": 30,
+   "Right": 20,
+   "Left": 20,
+   "Stern": 20,
+   "Bottom": 10,
+   "Turret": 40
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "1.5/5 Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "AP Laser",
+    "mount": "Turret"
+   }
+  ],
+  "page": 6
+ },
+ "Hasta": {
+  "type": "Light Ground Tank",
+  "side": "TOG",
+  "drive": "Six wheels",
+  "mass": 36,
+  "engine": 300,
+  "mp": 8,
+  "points": 2,
+  "cost": 125450,
+  "infantry": false,
+  "digging": false,
+  "armor": {
+   "Front": 30,
+   "Right": 20,
+   "Left": 20,
+   "Stern": 20,
+   "Bottom": 10,
+   "Turret": 30
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "1.5/5 Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "TVLG 4",
+    "mount": "Turret"
+   }
+  ],
+  "page": 8
+ },
+ "Jupiter": {
+  "type": "Light Ground Tank",
+  "side": "TOG",
+  "drive": "Four tracks",
+  "mass": 38,
+  "engine": 300,
+  "mp": 8,
+  "points": 2,
+  "cost": 124600,
+  "infantry": false,
+  "digging": false,
+  "armor": {
+   "Front": 40,
+   "Right": 30,
+   "Left": 30,
+   "Stern": 20,
+   "Bottom": 10,
+   "Turret": 30
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "1.5/5 Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "SMLM 2",
+    "mount": "Hull 1"
+   }
+  ],
+  "page": 10
+ },
+ "Cyclone": {
+  "type": "Light Ground Tank",
+  "side": "Commonwealth",
+  "drive": "Six wheels, boat-shaped hull for rivers",
+  "mass": 38,
+  "engine": 300,
+  "mp": 8,
+  "points": 2,
+  "cost": 125400,
+  "infantry": false,
+  "digging": false,
+  "armor": {
+   "Front": 30,
+   "Right": 20,
+   "Left": 20,
+   "Stern": 20,
+   "Bottom": 10,
+   "Turret": 30
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "1.5/6 Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "SMLM 2",
+    "mount": "Turret"
+   }
+  ],
+  "page": 12
+ },
+ "Whirlwind (Cyclone variant)": {
+  "type": "Light Ground Tank",
+  "side": "Commonwealth",
+  "drive": "Six wheels",
+  "mass": 38,
+  "engine": 300,
+  "mp": 8,
+  "points": 1,
+  "cost": 49650,
+  "infantry": false,
+  "digging": false,
+  "armor": {
+   "Front": 40,
+   "Right": 30,
+   "Left": 30,
+   "Stern": 20,
+   "Bottom": 10,
+   "Turret": 40
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "TVLG 4",
+    "mount": "Turret"
+   }
+  ],
+  "page": 12
+ },
+ "Scamp": {
+  "type": "Light Ground Tank",
+  "side": "Commonwealth",
+  "drive": "Eight wheels, amphibious (20 KPH)",
+  "mass": 37,
+  "engine": 300,
+  "mp": 8,
+  "points": 2,
+  "cost": 125500,
+  "infantry": false,
+  "digging": false,
+  "armor": {
+   "Front": 30,
+   "Right": 20,
+   "Left": 20,
+   "Stern": 20,
+   "Bottom": 10,
+   "Turret": 40
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "1.5/5 Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "TVLG 4",
+    "mount": "Turret"
+   }
+  ],
+  "page": 14
+ },
+ "Aclys": {
+  "type": "Medium Ground APC",
+  "side": "TOG",
+  "drive": "Eight wheels",
+  "mass": 57,
+  "engine": 350,
+  "mp": 6,
+  "points": 2,
+  "cost": 123950,
+  "infantry": true,
+  "digging": false,
+  "armor": {
+   "Front": 50,
+   "Right": 50,
+   "Left": 50,
+   "Stern": 30,
+   "Bottom": 20,
+   "Turret": 20
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "SMLM 2",
+    "mount": "Turret"
+   },
+   {
+    "name": "SMLM 2",
+    "mount": "Turret"
+   },
+   {
+    "name": "1.5/1 Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "1.5/1 Laser",
+    "mount": "Hull 1"
+   },
+   {
+    "name": "1.5/1 Laser",
+    "mount": "Hull 2"
+   }
+  ],
+  "page": 18
+ },
+ "Kershaw": {
+  "type": "Medium Ground Tank",
+  "side": "TOG",
+  "drive": "Tracks (drawing)",
+  "mass": 96,
+  "engine": 450,
+  "mp": 6,
+  "points": 3,
+  "cost": 234100,
+  "infantry": false,
+  "digging": false,
+  "armor": {
+   "Front": 50,
+   "Right": 30,
+   "Left": 30,
+   "Stern": 10,
+   "Bottom": 0,
+   "Turret": 50
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "Vulcan-1",
+    "mount": "Turret"
+   },
+   {
+    "name": "150mm",
+    "mount": "Turret"
+   }
+  ],
+  "page": 20
+ },
+ "Vindicta": {
+  "type": "Medium Ground APC",
+  "side": "TOG",
+  "drive": "Six wheels",
+  "mass": 52,
+  "engine": 350,
+  "mp": 6,
+  "points": 2,
+  "cost": 151800,
+  "infantry": true,
+  "digging": false,
+  "armor": {
+   "Front": 40,
+   "Right": 30,
+   "Left": 30,
+   "Stern": 30,
+   "Bottom": 20,
+   "Turret": 40
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "AP Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "AP Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "SMLM 2",
+    "mount": "Hull 1"
+   }
+  ],
+  "page": 22
+ },
+ "Agitator": {
+  "type": "Medium Ground Tank",
+  "side": "Commonwealth",
+  "drive": "Tracks",
+  "mass": 71,
+  "engine": 450,
+  "mp": 6,
+  "points": 5,
+  "cost": 470700,
+  "infantry": false,
+  "digging": false,
+  "armor": {
+   "Front": 50,
+   "Right": 40,
+   "Left": 40,
+   "Stern": 40,
+   "Bottom": 10,
+   "Turret": 50
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "5/6 Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "1.5/4 Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "1.5/4 Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "1.5/3 Laser",
+    "mount": "Hull 1"
+   }
+  ],
+  "page": 24
+ },
+ "Fauchard": {
+  "type": "Medium Ground APC",
+  "side": "Commonwealth",
+  "drive": "Tracks",
+  "mass": 76,
+  "engine": 500,
+  "mp": 6,
+  "points": 3,
+  "cost": 255650,
+  "infantry": true,
+  "digging": false,
+  "armor": {
+   "Front": 50,
+   "Right": 40,
+   "Left": 40,
+   "Stern": 30,
+   "Bottom": 20,
+   "Turret": 30
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "TVLG 6",
+    "mount": "Hull 1"
+   },
+   {
+    "name": "TVLG 6",
+    "mount": "Hull 2"
+   },
+   {
+    "name": "AP Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "1.5/6 Laser",
+    "mount": "Turret"
+   }
+  ],
+  "page": 26
+ },
+ "Harasser": {
+  "type": "Medium Ground APC",
+  "side": "Commonwealth",
+  "drive": "Tracks (drawing)",
+  "mass": 71,
+  "engine": 450,
+  "mp": 6,
+  "points": 4,
+  "cost": 364050,
+  "infantry": true,
+  "digging": false,
+  "armor": {
+   "Front": 40,
+   "Right": 30,
+   "Left": 30,
+   "Stern": 10,
+   "Bottom": 10,
+   "Turret": 20
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "3/6 Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "TVLG 2",
+    "mount": "Turret"
+   },
+   {
+    "name": "1.5/3 Laser",
+    "mount": "Hull 1"
+   },
+   {
+    "name": "1.5/3 Laser",
+    "mount": "Hull 2"
+   },
+   {
+    "name": "SMLM 2",
+    "mount": "Hull 1"
+   },
+   {
+    "name": "SMLM 2",
+    "mount": "Hull 2"
+   }
+  ],
+  "page": 28
+ },
+ "Jaguar": {
+  "type": "Medium Ground APC",
+  "side": "Commonwealth",
+  "drive": "Tracks",
+  "mass": 68,
+  "engine": 450,
+  "mp": 6,
+  "points": 3,
+  "cost": 222600,
+  "infantry": true,
+  "digging": false,
+  "armor": {
+   "Front": 50,
+   "Right": 40,
+   "Left": 40,
+   "Stern": 40,
+   "Bottom": 30,
+   "Turret": 50
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "1.5/4 Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "1.5/4 Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "TVLG 4",
+    "mount": "Hull 1"
+   },
+   {
+    "name": "SMLM 2",
+    "mount": "Hull 2"
+   }
+  ],
+  "page": 30
+ },
+ "Pilus / Activator": {
+  "type": "Medium Ground APC",
+  "side": "Renegade / Commonwealth",
+  "drive": "Eight wheels",
+  "mass": 78,
+  "engine": 500,
+  "mp": 6,
+  "points": 2,
+  "cost": 173550,
+  "infantry": true,
+  "digging": false,
+  "armor": {
+   "Front": 70,
+   "Right": 50,
+   "Left": 50,
+   "Stern": 50,
+   "Bottom": 10,
+   "Turret": 60
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "AP Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "Vulcan-1",
+    "mount": "Turret"
+   },
+   {
+    "name": "25mm",
+    "mount": "Turret"
+   },
+   {
+    "name": "SMLM 1",
+    "mount": "Hull 1"
+   }
+  ],
+  "page": 32
+ },
+ "Cestus": {
+  "type": "Heavy Ground Tank",
+  "side": "TOG",
+  "drive": "Three tracks",
+  "mass": 96,
+  "engine": 750,
+  "mp": 8,
+  "points": 3,
+  "cost": 244800,
+  "infantry": false,
+  "digging": false,
+  "armor": {
+   "Front": 70,
+   "Right": 60,
+   "Left": 60,
+   "Stern": 50,
+   "Bottom": 30,
+   "Turret": 80
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "1.5/3 Laser",
+    "mount": "Hull 1"
+   },
+   {
+    "name": "1.5/3 Laser",
+    "mount": "Hull 2"
+   },
+   {
+    "name": "TVLG 2",
+    "mount": "Hull 1"
+   },
+   {
+    "name": "TVLG 2",
+    "mount": "Hull 2"
+   },
+   {
+    "name": "1.5/4 Laser",
+    "mount": "Turret"
+   }
+  ],
+  "page": 36
+ },
+ "Crassus": {
+  "type": "Heavy Ground Tank / Riot Suppression",
+  "side": "TOG",
+  "drive": "Tracks (drawing)",
+  "mass": 100,
+  "engine": 450,
+  "mp": 4,
+  "points": 5,
+  "cost": 499900,
+  "infantry": false,
+  "digging": false,
+  "armor": {
+   "Front": 70,
+   "Right": 70,
+   "Left": 70,
+   "Stern": 70,
+   "Bottom": 20,
+   "Turret": 70
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "7.5/6 Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "AP Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "TVLG 4",
+    "mount": "Hull 1"
+   },
+   {
+    "name": "AP Laser",
+    "mount": "Hull 2"
+   },
+   {
+    "name": "25mm",
+    "mount": "Turret"
+   }
+  ],
+  "page": 38
+ },
+ "Reginus": {
+  "type": "Heavy Ground Tank",
+  "side": "TOG",
+  "drive": "Tracks (drawing)",
+  "mass": 100,
+  "engine": 450,
+  "mp": 4,
+  "points": 4,
+  "cost": 397600,
+  "infantry": false,
+  "digging": false,
+  "armor": {
+   "Front": 50,
+   "Right": 30,
+   "Left": 30,
+   "Stern": 40,
+   "Bottom": 10,
+   "Turret": 50
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "100mm",
+    "mount": "Turret"
+   },
+   {
+    "name": "AP Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "TVLG 4",
+    "mount": "Turret"
+   },
+   {
+    "name": "1.5/2 Laser",
+    "mount": "Hull 1"
+   },
+   {
+    "name": "SMLM 2",
+    "mount": "Hull 2"
+   }
+  ],
+  "page": 40
+ },
+ "Stratos": {
+  "type": "Air Defense Vehicle",
+  "side": "TOG",
+  "drive": "Tracks",
+  "mass": 84,
+  "engine": 500,
+  "mp": 6,
+  "points": 3,
+  "cost": 294050,
+  "infantry": false,
+  "digging": false,
+  "armor": {
+   "Front": 60,
+   "Right": 40,
+   "Left": 40,
+   "Stern": 40,
+   "Bottom": 10,
+   "Turret": 60
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "Vulcan-4",
+    "mount": "Turret"
+   },
+   {
+    "name": "SMLM 2",
+    "mount": "Turret"
+   },
+   {
+    "name": "TVLG 6",
+    "mount": "Turret"
+   },
+   {
+    "name": "MDC-8",
+    "mount": "Hull 2"
+   }
+  ],
+  "page": 42
+ },
+ "Halberd": {
+  "type": "Heavy Ground APC",
+  "side": "Commonwealth / Renegade",
+  "drive": "Tracks",
+  "mass": 90,
+  "engine": 600,
+  "mp": 6,
+  "points": 4,
+  "cost": 307300,
+  "infantry": true,
+  "digging": false,
+  "armor": {
+   "Front": 70,
+   "Right": 50,
+   "Left": 50,
+   "Stern": 30,
+   "Bottom": 20,
+   "Turret": 20
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "1.5/6 Laser",
+    "mount": "Hull 1"
+   },
+   {
+    "name": "1.5/6 Laser",
+    "mount": "Hull 2"
+   },
+   {
+    "name": "SMLM 2",
+    "mount": "Hull 1"
+   },
+   {
+    "name": "SMLM 2",
+    "mount": "Hull 2"
+   },
+   {
+    "name": "TVLG 2",
+    "mount": "Turret"
+   }
+  ],
+  "page": 44
+ },
+ "Procurator": {
+  "type": "Heavy Ground Tank",
+  "side": "Renegade",
+  "drive": "Tracks",
+  "mass": 96,
+  "engine": 500,
+  "mp": 5,
+  "points": 3,
+  "cost": 248050,
+  "infantry": false,
+  "digging": false,
+  "armor": {
+   "Front": 100,
+   "Right": 100,
+   "Left": 100,
+   "Stern": 100,
+   "Bottom": 100,
+   "Turret": 100
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "1.5/6 Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "1.5/1 Laser",
+    "mount": "Hull 1"
+   },
+   {
+    "name": "1.5/1 Laser",
+    "mount": "Hull 1"
+   },
+   {
+    "name": "1.5/1 Laser",
+    "mount": "Hull 1"
+   },
+   {
+    "name": "1.5/1 Laser",
+    "mount": "Hull 2"
+   },
+   {
+    "name": "1.5/1 Laser",
+    "mount": "Hull 2"
+   },
+   {
+    "name": "1.5/1 Laser",
+    "mount": "Hull 2"
+   }
+  ],
+  "page": 46
+ },
+ "Sterling": {
+  "type": "Heavy Ground Tank",
+  "side": "Commonwealth",
+  "drive": "Tracks (drawing)",
+  "mass": 100,
+  "engine": 450,
+  "mp": 4,
+  "points": 6,
+  "cost": 571300,
+  "infantry": false,
+  "digging": false,
+  "armor": {
+   "Front": 70,
+   "Right": 60,
+   "Left": 60,
+   "Stern": 60,
+   "Bottom": 20,
+   "Turret": 80
+  },
+  "shield": {},
+  "weapons": [
+   {
+    "name": "7.5/6 Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "AP Laser",
+    "mount": "Turret"
+   },
+   {
+    "name": "TVLG 4",
+    "mount": "Hull 2"
+   },
+   {
+    "name": "3/6 Laser",
+    "mount": "Hull 1"
+   },
+   {
+    "name": "SMLM 2",
+    "mount": "Turret"
+   }
+  ],
+  "page": 48
+ }
+}

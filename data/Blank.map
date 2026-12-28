@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CenturionMap>
+	<Name>Blank Map</Name>
+	<Width>27</Width>
+	<Height>15</Height>
+	<DefaultTerrain>Clear</DefaultTerrain>
+	<Version>1</Version>
+	<MapHexes>
+	</MapHexes>
+</CenturionMap>
+

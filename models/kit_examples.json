@@ -1,0 +1,6 @@
+{
+	"Example: grav scout": {"hull": "hull_lance", "fit": {"lift": "nacelle_small", "engine": "engine_single", "fin": "fin", "turret": "turret_small", "turret/gun": "gun_25", "turret/roof_L": "sensor_mast", "launch": "tvlg_2"}},
+	"Example: heavy grav tank": {"hull": "hull_heavy", "fit": {"lift": "nacelle_large", "engine": "engine_triple", "turret": "turret_large", "turret/gun": "mdc_12", "turret/side_L": "laser_75", "turret/side_R": "smlm_2", "turret/roof_R": "vulcan_4", "turret/roof_L": "laser_ap", "launch": "tvlg_6"}},
+	"Example: tracked gun": {"hull": "hull_ground_medium", "fit": {"track": "track_long", "engine": "engine_twin", "turret": "turret_medium", "turret/gun": "gun_150", "turret/coax": "gun_25", "turret/roof_R": "vulcan_2", "deck": "stowage"}},
+	"Example: wheeled carrier": {"hull": "hull_ground_carrier", "fit": {"wheel": "wheel_large", "engine": "rear_ramp", "turret": "turret_dome", "turret/gun": "laser_50", "turret/roof_L": "sensor_dish", "launch": "smlm_1"}}
+}
