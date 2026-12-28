@@ -64,6 +64,9 @@ static func vehicles() -> Array:
 	list.sort_custom(func(a, b): return [all[a].points, a] < [all[b].points, b])
 	return list
 
+static func is_custom(vehicle: String) -> bool:
+	return facts(vehicle).get("custom", false)
+
 static func facts(vehicle: String) -> Dictionary:
 	return Combat.vehicles().get(vehicle, {})
 
@@ -71,7 +74,7 @@ static func facts(vehicle: String) -> Dictionary:
 static func describe(vehicle: String) -> String:
 	var f := facts(vehicle)
 	if f.is_empty(): return ""
-	var lines := ["%s: %s, %d points" % [vehicle, f.type.to_lower(), f.points], "%s %d, %d tons%s" % ["Movement" if f.get("drive", "") == "ground" else "Thrust", f.thrust, f.mass, (", brings an infantry squad" if f.infantry else "") + ("" if f.digging else ", no digging cannons")], "", "Armor" if f.shield.is_empty() else "Armor / shield"]
+	var lines := ["%s: %s%s, %d points" % [vehicle, "custom " if is_custom(vehicle) else "", f.type.to_lower(), f.points], "%s %d, %d tons%s" % ["Movement" if f.get("drive", "") == "ground" else "Thrust", f.thrust, f.mass, (", brings an infantry squad" if f.infantry else "") + ("" if f.digging else ", no digging cannons")], "", "Armor" if f.shield.is_empty() else "Armor / shield"]
 	for side in Combat.SIDES: lines.append("  %s %d%s" % [side, f.armor[side], " / %d" % f.shield[side] if f.shield.has(side) else ""])
 	lines.append_array(["", "Weapons"])
 	for w in f.weapons: lines.append("  %s: %s" % [w.mount, w.name])

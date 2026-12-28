@@ -9,7 +9,7 @@
 3. In Godot's project list choose **Import** and pick `project.godot`.
 4. Let Godot finish importing, then press **F5**.
 
-To update a clone, run `git pull`. Your own maps and last battle setup are kept outside this folder, so updating never touches them.
+To update a clone, run `git pull`. Your own maps, vehicles and last battle setup are kept outside this folder, so updating never touches them.
 
 ## What is in it
 
@@ -18,8 +18,15 @@ To update a clone, run `git pull`. Your own maps and last battle setup are kept 
 - Artillery, naval fire, Thor satellites, mines, smoke, engineers and hidden units
 - A map editor, and grass, desert and snow themes
 - A camera that shows the battle from any unit's seat
+- A vehicle workshop for designing your own under the rulebook's construction rules
 
 The bar at the bottom of the screen lists the keys for whatever is happening. Right-drag turns the view, middle-drag pans it, the wheel zooms and **C** resets it.
+
+## Sharing vehicles
+
+Vehicles you save in the **Vehicle workshop** are one small file each. **Show folder** opens the folder they are in (on Windows, `%APPDATA%\Godot\app_userdata\Sanguis et Ferrum\vehicles`). Send a file to another player, and put theirs in the same folder to use it. The file's name is the vehicle's name. In the battle setup lists they appear under **Custom**.
+
+The game works out mass, thrust and points from the design each time, and leaves out any file that breaks the rules. The workshop's **Open** list says why.
 
 ## Finding your way around
 
@@ -28,6 +35,7 @@ The bar at the bottom of the screen lists the keys for whatever is happening. Ri
 | `rules.gd`, `combat.gd`, `squad.gd`, `building.gd` | The rules, with no graphics in them |
 | `ai.gd` | How Red moves |
 | `main.gd` | The flow of a battle, input and the panels |
+| `design.gd`, `workshop.gd` | Vehicle construction rules and the workshop screen |
 | `setup.gd`, `lobby.gd`, `menu.gd` | Battle setup and menus |
 | `board3d.gd`, `terrain.gd`, `effects.gd`, `themes.gd` | The 3D board |
 | `vehicle_kit.gd`, `models/` | Vehicles, built from shared parts |

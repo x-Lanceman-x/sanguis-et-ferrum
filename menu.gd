@@ -25,6 +25,7 @@ func _ready() -> void:
 	UI.button(list, "Quick battle", func():
 		Setup.current = Setup.START.duplicate(true)
 		get_tree().change_scene_to_file("res://main.tscn"))
+	UI.button(list, "Vehicle workshop", func(): get_tree().change_scene_to_file("res://workshop.tscn"))
 	UI.button(list, "Map editor", func(): get_tree().change_scene_to_file("res://editor.tscn"))
 	UI.button(list, "Vehicle parts viewer", func(): get_tree().change_scene_to_file("res://kit_viewer.tscn"))
 	UI.button(list, "Quit", func(): get_tree().quit())
@@ -33,7 +34,7 @@ func _ready() -> void:
 		b.add_theme_font_size_override("font_size", 19)
 		b.custom_minimum_size.y = 48
 	var note := UI.label(self, "Quick battle: three Liberators a side on Map 1.", 14, UI.DIM)
-	note.position = Vector2(76, 594)
+	note.position = Vector2(76, 652)
 	first.grab_focus()
 
 func build_scene() -> void:
@@ -61,7 +62,7 @@ func build_scene() -> void:
 	add_child(stand)
 	var names := Setup.vehicles()
 	if names.is_empty(): return
-	var tank := Kit.build(Kit.recipe_for(names.pick_random()), "yellow")
+	var tank := Kit.build(Setup.facts(names.pick_random()), "yellow")
 	tank.root.position.y = 0.3
 	stand.add_child(tank.root)
 	for ring in [[1.06, "39445c", 0.0], [0.94, "202839", 0.012]]: # hex pad

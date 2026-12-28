@@ -140,14 +140,14 @@ for f in sorted(glob.glob(os.path.join(SRC, "*.xml"))):
     gear = [dict(re.findall(r'(\w+)="([^"]*)"', e)) for e in re.findall(r"<Equipment ([^>]*)/>", s)]
     fit, weapons = fit_out(LOOK[look], gear); hull = LOOK[look][0]
     sh = side("Shields"); ar = side("Armour")
-    out[name] = {"type": tag("Type").replace("Armoured", "Armored"), "mass": int(tag("Mass")), "thrust": int(tag("Thrust")), "points": int(tag("ScenarioPoints")),
+    out[name] = {"type": tag("Type").replace("Armoured", "Armored"), "mass": int(tag("Mass")), "engine": int(re.search(r'Engine Rating="(\d+)', s)[1]), "thrust": int(tag("Thrust")), "points": int(tag("ScenarioPoints")),
         "infantry": tag("InfantrySquad") == "Yes", "digging": tag("DiggingCannon") == "Yes",
         "armor": {k: ar[k] for k in ("Front", "Right", "Left", "Stern", "Bottom", "Turret")}, "shield": {k: sh[k] // 10 for k in ("Front", "Right", "Left", "Stern", "Bottom")},
         "weapons": weapons, "hull": hull, "fit": fit}
 for name, v in json.load(open(GROUND)).items():
     name = name.replace(" (Cyclone variant)", ""); look = GROUND_LOOK[name]
     fit, weapons = fit_out(look, [{"Name": w["name"], "Mount": w["mount"]} for w in v["weapons"]])
-    out[name] = {"type": v["type"], "drive": "ground", "mass": v["mass"], "thrust": v["mp"], "points": v["points"], "infantry": v["infantry"], "digging": False,
+    out[name] = {"type": v["type"], "drive": "ground", "mass": v["mass"], "engine": v["engine"], "thrust": v["mp"], "points": v["points"], "infantry": v["infantry"], "digging": False,
         "armor": v["armor"], "shield": {}, "weapons": weapons, "hull": look[0], "fit": fit}
 json.dump(out, open(OUT, "w"), indent="\t")
 print(len(out), "vehicles;", {n: (v["thrust"], v["points"], len(v["weapons"])) for n, v in out.items()})
