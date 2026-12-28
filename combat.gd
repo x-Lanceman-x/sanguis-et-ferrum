@@ -1,6 +1,7 @@
 # One vehicle's armor, systems and weapons, and direct fire between two of them.
-# Vehicle stats come from data/vehicles.json; weapon templates match the printed Centurion template.
+# Vehicle stats come from data/vehicles.json and the player's own designs (design.gd); weapon templates match the printed Centurion template.
 extends RefCounted
+const Design = preload("res://design.gd")
 # Template rows are widths centred on the arrow column, or lists of columns where a row has gaps.
 const HEAP = {"25mm": [1,1,1,1], "50mm": [3,1,1,1], "100mm": [3,3,1,1,1], "150mm": [5,3,3,1,1,1,1], "200mm": [5,5,3,3,1,1,1,1]}
 const APDS = {"25mm": [1,3,1], "50mm": [1,3,3], "100mm": [1,3,3,5], "150mm": [1,3,3,5,3], "200mm": [1,3,5,7,5,3]}
@@ -104,8 +105,15 @@ var need := 0
 var incoming: Array = [] # my missile hits waiting on the target's Vulcan
 
 static func vehicles() -> Dictionary:
-	if catalog.is_empty(): catalog = JSON.parse_string(FileAccess.get_file_as_string("res://data/vehicles.json"))
+	if catalog.is_empty():
+		catalog = Design.canon().duplicate()
+		var mine := Design.mine()
+		for name in mine: catalog[name] = Design.spec(mine[name])
 	return catalog
+
+# Reads the custom vehicles again. Never during a battle: vehicles in play look themselves up here.
+static func refresh() -> void:
+	catalog = {}
 
 static func kind_of(name: String) -> String:
 	if LASER.has(name): return "laser"
@@ -171,6 +179,10 @@ static func check(target: int) -> bool:
 	var die := randi_range(1, 10)
 	return die == 1 or (die != 10 and die <= target)
 
+# What is left of full thrust: so many quarters, halves rounded up. This gives the record sheet's table, which stops at 13.
+static func cut_thrust(full: int, quarters: int) -> int:
+	return maxi(1, (full * quarters + 2) / 4)
+
 # Put newly marked components into effect on vehicle g.
 func apply(g) -> Array[String]:
 	var news: Array[String] = []
@@ -202,9 +214,9 @@ func apply(g) -> Array[String]:
 	if not destroyed and dead("Gunner") and dead("Commander") and dead("Driver"):
 		destroyed = true
 		news.append("whole crew killed")
-	for t in [["Thrust -3/4", [1,1,1,1,1,2,2,2,2,3,3,3,3]], ["Thrust -1/2", [1,1,2,2,3,3,4,4,5,5,6,6,7]], ["Thrust -1/4", [1,2,2,3,4,5,5,6,7,8,8,9,10]]]:
+	for t in [["Thrust -3/4", 1], ["Thrust -1/2", 2], ["Thrust -1/4", 3]]:
 		if lost(t[0]):
-			var now: int = t[1][g.base_thrust - 1]
+			var now := cut_thrust(g.base_thrust, t[1])
 			if g.wheeled: g.vp = maxi(0, g.vp - (g.max_thrust - now))
 			g.max_thrust = now
 			break

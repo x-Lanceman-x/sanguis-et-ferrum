@@ -2,6 +2,7 @@
 	"Aeneas": {
 		"type": "Light Grav Tank",
 		"mass": 139,
+		"engine": 1300,
 		"thrust": 8,
 		"points": 9,
 		"infantry": false,
@@ -62,6 +63,7 @@
 	"Alcibiades": {
 		"type": "Light Grav Tank",
 		"mass": 106,
+		"engine": 1100,
 		"thrust": 8,
 		"points": 9,
 		"infantry": false,
@@ -134,6 +136,7 @@
 	"Augustus": {
 		"type": "Heavy Grav Tank",
 		"mass": 382,
+		"engine": 2500,
 		"thrust": 4,
 		"points": 25,
 		"infantry": false,
@@ -234,6 +237,7 @@
 	"Bakh Matha": {
 		"type": "Heavy Grav Tank",
 		"mass": 419,
+		"engine": 2500,
 		"thrust": 3,
 		"points": 30,
 		"infantry": false,
@@ -330,6 +334,7 @@
 	"Bata Revo (Wolverine)": {
 		"type": "Light Grav Tank",
 		"mass": 137,
+		"engine": 1250,
 		"thrust": 8,
 		"points": 9,
 		"infantry": false,
@@ -407,6 +412,7 @@
 	"Bit Nak Val (Catapult)": {
 		"type": "Medium Grav Tank",
 		"mass": 269,
+		"engine": 1600,
 		"thrust": 4,
 		"points": 15,
 		"infantry": false,
@@ -495,6 +501,7 @@
 	"Chktal Nor (Graceful Death)": {
 		"type": "Light Grav Tank",
 		"mass": 167,
+		"engine": 1250,
 		"thrust": 6,
 		"points": 11,
 		"infantry": false,
@@ -566,6 +573,7 @@
 	"Constructor": {
 		"type": "Medium Grav Armored Engineer Vehicle",
 		"mass": 307,
+		"engine": 2000,
 		"thrust": 5,
 		"points": 18,
 		"infantry": false,
@@ -649,6 +657,7 @@
 	"Crusader": {
 		"type": "Heavy Grav Tank",
 		"mass": 431,
+		"engine": 2500,
 		"thrust": 3,
 		"points": 25,
 		"infantry": false,
@@ -760,6 +769,7 @@
 	"Deliverer": {
 		"type": "Heavy Grav Tank",
 		"mass": 404,
+		"engine": 2500,
 		"thrust": 4,
 		"points": 24,
 		"infantry": false,
@@ -871,6 +881,7 @@
 	"Dominator": {
 		"type": "Heavy Grav Tank",
 		"mass": 267,
+		"engine": 2500,
 		"thrust": 7,
 		"points": 16,
 		"infantry": false,
@@ -976,6 +987,7 @@
 	"Eliminator": {
 		"type": "Heavy Grav Tank",
 		"mass": 368,
+		"engine": 2500,
 		"thrust": 2,
 		"points": 22,
 		"infantry": false,
@@ -1076,6 +1088,7 @@
 	"Ferox Rex": {
 		"type": "Heavy Grav Tank",
 		"mass": 441,
+		"engine": 2500,
 		"thrust": 3,
 		"points": 25,
 		"infantry": true,
@@ -1165,6 +1178,7 @@
 	"Horatius": {
 		"type": "Medium Grav Tank",
 		"mass": 273,
+		"engine": 2000,
 		"thrust": 6,
 		"points": 17,
 		"infantry": false,
@@ -1248,6 +1262,7 @@
 	"Hydarnis": {
 		"type": "Medium Grav Tank",
 		"mass": 197,
+		"engine": 1750,
 		"thrust": 6,
 		"points": 11,
 		"infantry": true,
@@ -1331,6 +1346,7 @@
 	"Hypaspis": {
 		"type": "Medium Grav Armored Personnel Carrier",
 		"mass": 191,
+		"engine": 1750,
 		"thrust": 6,
 		"points": 13,
 		"infantry": true,
@@ -1419,6 +1435,7 @@
 	"Labienus": {
 		"type": "Medium Grav Armored Personnel Carrier",
 		"mass": 225,
+		"engine": 1600,
 		"thrust": 6,
 		"points": 13,
 		"infantry": true,
@@ -1514,6 +1531,7 @@
 	"Liberator": {
 		"type": "Medium Grav Tank",
 		"mass": 273,
+		"engine": 2000,
 		"thrust": 6,
 		"points": 17,
 		"infantry": false,
@@ -1592,6 +1610,7 @@
 	"Lupis": {
 		"type": "Light Grav Armored Personnel Carrier",
 		"mass": 90,
+		"engine": 850,
 		"thrust": 8,
 		"points": 5,
 		"infantry": true,
@@ -1641,6 +1660,7 @@
 	"Nah Tikal (Viper)": {
 		"type": "Light Grav Armored Personnel Carrier",
 		"mass": 90,
+		"engine": 850,
 		"thrust": 8,
 		"points": 5,
 		"infantry": true,
@@ -1712,6 +1732,7 @@
 	"Nisus": {
 		"type": "Light Grav Tank",
 		"mass": 129,
+		"engine": 1300,
 		"thrust": 9,
 		"points": 9,
 		"infantry": false,
@@ -1778,6 +1799,7 @@
 	"Octavian": {
 		"type": "Heavy Grav Tank",
 		"mass": 357,
+		"engine": 2500,
 		"thrust": 3,
 		"points": 21,
 		"infantry": false,
@@ -1878,6 +1900,7 @@
 	"Pallas": {
 		"type": "Medium Grav Tank",
 		"mass": 235,
+		"engine": 2000,
 		"thrust": 7,
 		"points": 15,
 		"infantry": false,
@@ -1955,6 +1978,7 @@
 	"Remus": {
 		"type": "Medium Grav Armored Engineer Vehicle",
 		"mass": 165,
+		"engine": 1500,
 		"thrust": 6,
 		"points": 10,
 		"infantry": false,
@@ -2033,6 +2057,7 @@
 	"Romulus": {
 		"type": "Medium Grav Armored Personnel Carrier",
 		"mass": 169,
+		"engine": 1500,
 		"thrust": 6,
 		"points": 11,
 		"infantry": true,
@@ -2116,6 +2141,7 @@
 	"Scorpion": {
 		"type": "Medium Grav Tank",
 		"mass": 204,
+		"engine": 2000,
 		"thrust": 8,
 		"points": 13,
 		"infantry": false,
@@ -2204,6 +2230,7 @@
 	"Seeker": {
 		"type": "Light Grav Tank",
 		"mass": 137,
+		"engine": 1500,
 		"thrust": 10,
 		"points": 10,
 		"infantry": false,
@@ -2260,6 +2287,7 @@
 	"Spartius": {
 		"type": "Medium Grav Armored Personnel Carrier",
 		"mass": 189,
+		"engine": 1500,
 		"thrust": 6,
 		"points": 13,
 		"infantry": true,
@@ -2364,6 +2392,7 @@
 	"Trajan": {
 		"type": "Heavy Grav Tank",
 		"mass": 377,
+		"engine": 2500,
 		"thrust": 4,
 		"points": 24,
 		"infantry": false,
@@ -2469,6 +2498,7 @@
 	"Vespasian": {
 		"type": "Light Grav Tank",
 		"mass": 153,
+		"engine": 1300,
 		"thrust": 7,
 		"points": 10,
 		"infantry": false,
@@ -2528,6 +2558,7 @@
 	"Vindicator": {
 		"type": "Light Grav Tank",
 		"mass": 142,
+		"engine": 1300,
 		"thrust": 8,
 		"points": 9,
 		"infantry": false,
@@ -2585,6 +2616,7 @@
 		"type": "Light Ground APC",
 		"drive": "ground",
 		"mass": 36,
+		"engine": 300,
 		"thrust": 8,
 		"points": 2,
 		"infantry": true,
@@ -2624,6 +2656,7 @@
 		"type": "Light Ground Tank",
 		"drive": "ground",
 		"mass": 36,
+		"engine": 300,
 		"thrust": 8,
 		"points": 2,
 		"infantry": false,
@@ -2668,6 +2701,7 @@
 		"type": "Light Ground Tank",
 		"drive": "ground",
 		"mass": 38,
+		"engine": 300,
 		"thrust": 8,
 		"points": 2,
 		"infantry": false,
@@ -2712,6 +2746,7 @@
 		"type": "Light Ground Tank",
 		"drive": "ground",
 		"mass": 38,
+		"engine": 300,
 		"thrust": 8,
 		"points": 2,
 		"infantry": false,
@@ -2756,6 +2791,7 @@
 		"type": "Light Ground Tank",
 		"drive": "ground",
 		"mass": 38,
+		"engine": 300,
 		"thrust": 8,
 		"points": 1,
 		"infantry": false,
@@ -2789,6 +2825,7 @@
 		"type": "Light Ground Tank",
 		"drive": "ground",
 		"mass": 37,
+		"engine": 300,
 		"thrust": 8,
 		"points": 2,
 		"infantry": false,
@@ -2833,6 +2870,7 @@
 		"type": "Medium Ground APC",
 		"drive": "ground",
 		"mass": 57,
+		"engine": 350,
 		"thrust": 6,
 		"points": 2,
 		"infantry": true,
@@ -2900,6 +2938,7 @@
 		"type": "Medium Ground Tank",
 		"drive": "ground",
 		"mass": 96,
+		"engine": 450,
 		"thrust": 6,
 		"points": 3,
 		"infantry": false,
@@ -2939,6 +2978,7 @@
 		"type": "Medium Ground APC",
 		"drive": "ground",
 		"mass": 52,
+		"engine": 350,
 		"thrust": 6,
 		"points": 2,
 		"infantry": true,
@@ -2989,6 +3029,7 @@
 		"type": "Medium Ground Tank",
 		"drive": "ground",
 		"mass": 71,
+		"engine": 450,
 		"thrust": 6,
 		"points": 5,
 		"infantry": false,
@@ -3045,6 +3086,7 @@
 		"type": "Medium Ground APC",
 		"drive": "ground",
 		"mass": 76,
+		"engine": 500,
 		"thrust": 6,
 		"points": 3,
 		"infantry": true,
@@ -3106,6 +3148,7 @@
 		"type": "Medium Ground APC",
 		"drive": "ground",
 		"mass": 71,
+		"engine": 450,
 		"thrust": 6,
 		"points": 4,
 		"infantry": true,
@@ -3194,6 +3237,7 @@
 		"type": "Medium Ground APC",
 		"drive": "ground",
 		"mass": 68,
+		"engine": 450,
 		"thrust": 6,
 		"points": 3,
 		"infantry": true,
@@ -3255,6 +3299,7 @@
 		"type": "Medium Ground APC",
 		"drive": "ground",
 		"mass": 78,
+		"engine": 500,
 		"thrust": 6,
 		"points": 2,
 		"infantry": true,
@@ -3311,6 +3356,7 @@
 		"type": "Heavy Ground Tank",
 		"drive": "ground",
 		"mass": 96,
+		"engine": 750,
 		"thrust": 8,
 		"points": 3,
 		"infantry": false,
@@ -3388,6 +3434,7 @@
 		"type": "Heavy Ground Tank / Riot Suppression",
 		"drive": "ground",
 		"mass": 100,
+		"engine": 450,
 		"thrust": 4,
 		"points": 5,
 		"infantry": false,
@@ -3455,6 +3502,7 @@
 		"type": "Heavy Ground Tank",
 		"drive": "ground",
 		"mass": 100,
+		"engine": 450,
 		"thrust": 4,
 		"points": 4,
 		"infantry": false,
@@ -3527,6 +3575,7 @@
 		"type": "Air Defense Vehicle",
 		"drive": "ground",
 		"mass": 84,
+		"engine": 500,
 		"thrust": 6,
 		"points": 3,
 		"infantry": false,
@@ -3583,6 +3632,7 @@
 		"type": "Heavy Ground APC",
 		"drive": "ground",
 		"mass": 90,
+		"engine": 600,
 		"thrust": 6,
 		"points": 4,
 		"infantry": true,
@@ -3665,6 +3715,7 @@
 		"type": "Heavy Ground Tank",
 		"drive": "ground",
 		"mass": 96,
+		"engine": 500,
 		"thrust": 5,
 		"points": 3,
 		"infantry": false,
@@ -3765,6 +3816,7 @@
 		"type": "Heavy Ground Tank",
 		"drive": "ground",
 		"mass": 100,
+		"engine": 450,
 		"thrust": 4,
 		"points": 6,
 		"infantry": false,
@@ -3836,6 +3888,7 @@
 	"Pompey": {
 		"type": "Grav Artillery Vehicle",
 		"mass": 370,
+		"engine": 1900,
 		"thrust": 4,
 		"points": 21,
 		"infantry": false,
@@ -3907,6 +3960,7 @@
 	"Pedden": {
 		"type": "Grav Artillery Piece",
 		"mass": 357,
+		"engine": 1800,
 		"thrust": 4,
 		"points": 20,
 		"infantry": false,

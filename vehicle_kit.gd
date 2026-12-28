@@ -80,9 +80,6 @@ static func build(recipe: Dictionary, team: String) -> Dictionary:
 		if nodes[key].is_empty(): problems.append("%s: no such socket" % key)
 	return {"root": root, "problems": problems, "nodes": nodes}
 
-static func recipe_for(vehicle: String) -> Dictionary:
-	return JSON.parse_string(FileAccess.get_file_as_string("res://data/vehicles.json"))[vehicle]
-
 # The same vehicle, burnt out: turret knocked askew, gun sagging, a launcher gone and
 # one nacelle, track or wheel torn off.
 static func build_wreck(recipe: Dictionary) -> Dictionary:

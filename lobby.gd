@@ -28,10 +28,12 @@ var hide_pick := OptionButton.new()
 var fort_pick := OptionButton.new()
 var begin: Button
 var all_maps := Setup.maps()
-var all_vehicles := Setup.vehicles()
+var all_vehicles: Array = []
+var listed: Array = [] # the vehicle list as shown: names, and headings as ["Canon"]
 
 func _ready() -> void:
 	theme = UI.theme()
+	list_vehicles()
 	Setup.current = Setup.clean(Setup.current)
 	var back := ColorRect.new()
 	back.color = UI.NIGHT
@@ -79,6 +81,23 @@ func _ready() -> void:
 	begin = start
 	refresh()
 	start.grab_focus()
+
+# Canon and custom vehicles, each under a heading.
+func list_vehicles() -> void:
+	Combat.refresh()
+	all_vehicles = Setup.vehicles()
+	var custom := all_vehicles.filter(func(v): return Setup.is_custom(v))
+	listed = [["Canon"]] + all_vehicles.filter(func(v): return not v in custom)
+	if not custom.is_empty(): listed = [["Custom"]] + custom + listed # on top: the canon list is long
+
+# Vehicle files dropped into the folder while the game was in the background.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_APPLICATION_FOCUS_IN or not is_node_ready(): return
+	var before := all_vehicles.map(func(v): return Setup.describe(v))
+	list_vehicles()
+	if all_vehicles.map(func(v): return Setup.describe(v)) == before: return
+	Setup.current = Setup.clean(Setup.current)
+	refresh()
 
 func force_panel(side: String, title: String, color: Color, x: float) -> void:
 	var box := UI.panel(self, Rect2(x, 76, 300, 636))
@@ -390,13 +409,16 @@ func vehicle_row(side: String, i: int) -> void:
 	pick.size_flags_horizontal = SIZE_EXPAND_FILL
 	pick.clip_text = true
 	pick.fit_to_longest_item = false # or long names push the panel off the screen
-	for v in all_vehicles: pick.add_item("%s (%d)%s" % [v.get_slice(" (", 0), Setup.facts(v).points, " ground" if Setup.facts(v).get("drive", "") == "ground" else ""])
+	for v in listed:
+		if v is Array: pick.add_separator(v[0])
+		else: pick.add_item("%s (%d)%s" % [v if Setup.is_custom(v) else v.get_slice(" (", 0), Setup.facts(v).points, " ground" if Setup.facts(v).get("drive", "") == "ground" else ""])
 	var now: String = Setup.current[side][i]
-	pick.select(all_vehicles.find(now))
+	pick.get_popup().add_theme_color_override("font_separator_color", UI.GOLD)
+	pick.select(listed.find(now))
 	pick.tooltip_text = Setup.describe(now)
-	for k in all_vehicles.size(): pick.set_item_tooltip(k, Setup.describe(all_vehicles[k]))
+	for k in listed.size(): if listed[k] is String: pick.set_item_tooltip(k, Setup.describe(listed[k]))
 	pick.item_selected.connect(func(k):
-		Setup.current[side][i] = all_vehicles[k]
+		Setup.current[side][i] = listed[k]
 		refresh())
 	row.add_child(pick)
 	var drop := UI.button(row, "Remove", func():
