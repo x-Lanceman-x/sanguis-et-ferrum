@@ -179,6 +179,10 @@ static func check(target: int) -> bool:
 	var die := randi_range(1, 10)
 	return die == 1 or (die != 10 and die <= target)
 
+# What is left of full thrust: so many quarters, halves rounded up. This gives the record sheet's table, which stops at 13.
+static func cut_thrust(full: int, quarters: int) -> int:
+	return maxi(1, (full * quarters + 2) / 4)
+
 # Put newly marked components into effect on vehicle g.
 func apply(g) -> Array[String]:
 	var news: Array[String] = []
@@ -210,9 +214,9 @@ func apply(g) -> Array[String]:
 	if not destroyed and dead("Gunner") and dead("Commander") and dead("Driver"):
 		destroyed = true
 		news.append("whole crew killed")
-	for t in [["Thrust -3/4", [1,1,1,1,1,2,2,2,2,3,3,3,3]], ["Thrust -1/2", [1,1,2,2,3,3,4,4,5,5,6,6,7]], ["Thrust -1/4", [1,2,2,3,4,5,5,6,7,8,8,9,10]]]:
+	for t in [["Thrust -3/4", 1], ["Thrust -1/2", 2], ["Thrust -1/4", 3]]:
 		if lost(t[0]):
-			var now: int = t[1][g.base_thrust - 1]
+			var now := cut_thrust(g.base_thrust, t[1])
 			if g.wheeled: g.vp = maxi(0, g.vp - (g.max_thrust - now))
 			g.max_thrust = now
 			break
