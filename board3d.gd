@@ -26,6 +26,7 @@ var routes := ArrayMesh.new() # movement paths, rebuilt when a path changes
 var route_key := ""
 var costs := Node3D.new()
 var aim_line := ImmediateMesh.new()
+const ALOFT = [0.0, 0.75, 1.9] # how much higher vehicles are drawn in tree-top and low-altitude flight
 var grain := NoiseTexture2D.new()
 
 func world(c: Vector2i) -> Vector3:
@@ -494,6 +495,7 @@ func _process(delta: float) -> void:
 			root.position = world(s.pos)
 			root.rotation.y = -s.facing * PI / 3
 			shown_path[n] = 0
+			if v.has("stem"): v.stem.visible = false
 			continue
 		if game.phase == "hide" and Vector2(root.position.x, root.position.z).distance_to(Vector2(world(s.pos).x, world(s.pos).z)) > 1.2: root.position = world(s.pos)
 		if v.get("was_unseen", true): root.visible = true
@@ -510,13 +512,28 @@ func _process(delta: float) -> void:
 			v.died = game.round_no
 		var wreck: bool = v.dead
 		if game.units[n].fort != null: update_fort(n)
-		var lift: float = v.get("high", game.units[n].fort.standing * 0.5) if game.units[n].fort != null else (-0.1 if s.hull_down and not wreck else 0.01) if s.wheeled else -0.4 if s.under or ((s.grounded or wreck) and s.hex_at(s.pos).terrain == "Lake") else -0.09 if s.hull_down and not wreck else 0.08 if s.grounded or wreck else 0.38 + sin(t * 2.5 + n) * 0.04
+		var lift: float = v.get("high", game.units[n].fort.standing * 0.5) if game.units[n].fort != null else (-0.1 if s.hull_down and not wreck else 0.01) if s.wheeled else -0.4 if s.under or ((s.grounded or wreck) and s.hex_at(s.pos).terrain == "Lake") else -0.09 if s.hull_down and not wreck else 0.08 if s.grounded or wreck else 0.38 + ALOFT[s.level] + sin(t * 2.5 + n) * 0.04
 		var goal := world(v.todo[0] if not v.todo.is_empty() else s.pos) + Vector3(0, lift, 0)
 		# tanks sharing a hex stand apart
 		if v.todo.is_empty():
 			goal += spread_out(n)
 		root.position = root.position.move_toward(goal, delta * 7.0)
 		root.visible = not (s.gone and v.todo.is_empty() and fx_time == 0)
+		if s.level > 0 or v.has("stem"): # a thin line down to the hex it is over
+			if not v.has("stem"):
+				var rod := CylinderMesh.new()
+				rod.top_radius = 0.018
+				rod.bottom_radius = 0.018
+				rod.height = 1.0
+				rod.radial_segments = 6
+				v["stem"] = part(self, rod, Vector3.ZERO, mat(Color("9fd8ff"), true))
+				v.stem.layers = OVERLAY
+			var under_it: float = world(s.pos if v.todo.is_empty() else v.todo[0]).y
+			var tall: float = root.position.y - under_it
+			v.stem.visible = root.visible and s.level > 0 and tall > 0.3
+			if v.stem.visible:
+				v.stem.position = Vector3(root.position.x, under_it + tall / 2, root.position.z)
+				v.stem.scale = Vector3(1, tall, 1)
 		if not v.todo.is_empty() and root.position.distance_to(goal) < 0.05:
 			v.todo.pop_front()
 		root.rotation.y = lerp_angle(root.rotation.y, -s.facing * PI / 3, minf(1, delta * 10))
@@ -538,7 +555,7 @@ func _process(delta: float) -> void:
 		v.last = root.position
 		v.still = 0.0 if step.length() > delta * 0.5 else v.still + delta
 		if fx_time == 0: v.smoking = game.units[n].known.keys() # wait for the shots to land
-		v.fx.update(v.still < 0.15, not s.grounded and not s.under, lift, v.smoking, wreck, game.round_no - v.died, game.tanks[0].hex_at(s.pos).terrain == "Lake" and not s.wheeled)
+		v.fx.update(v.still < 0.15, not s.grounded and not s.under and s.level == 0, lift, v.smoking, wreck, game.round_no - v.died, game.tanks[0].hex_at(s.pos).terrain == "Lake" and not s.wheeled)
 		var targeted: bool = n == game.target and game.phase in ["paint", "fire", "oppfire"]
 		var painted: bool = not game.units[n].painted_by.is_empty()
 		var second: bool = n == game.split and game.phase == "fire" and not targeted

@@ -3,10 +3,13 @@ extends RefCounted
 const Rules = preload("res://rules.gd")
 const Combat = preload("res://combat.gd")
 
+static var fields: Array[StringName] = []
 static func copy(g):
 	var c = Rules.new()
-	for p in g.get_property_list():
-		if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE: c.set(p.name, g.get(p.name))
+	if fields.is_empty(): # looking these up is slow, and this runs thousands of times a turn
+		for p in g.get_property_list():
+			if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and p.name != "clock": fields.append(p.name)
+	for name in fields: c.set(name, g.get(name))
 	c.damage = g.damage.duplicate()
 	c.path = g.path.duplicate()
 	c.dry = true # no dice: a speeding hex only flags the plan as risky
@@ -15,7 +18,7 @@ static func copy(g):
 # Weighs the damage each side could expect to do from here. "me" and "foe" are the two Combat records.
 static func score(g, enemy, me, foe, sight: Dictionary, route := {}) -> float:
 	var r := Combat.distance(g.pos, enemy.pos)
-	if not sight.has(g.pos): sight[g.pos] = r == 0 or Combat.los(g, g.pos, enemy.pos, g.floor, enemy.floor)
+	if not sight.has(g.pos): sight[g.pos] = r == 0 or Combat.los(g, g.pos, enemy.pos, g.lift(), enemy.lift())
 	var s := -2.0 * absi(g.velocity)
 	var out: float = me.expected(quick(g, enemy, me, foe, r)) if sight[g.pos] else 0.0
 	var armed: bool = me.arms(foe.squad and enemy.floor == 0).any(func(w): return w.ammo != 0 and not me.broken(w))
@@ -42,7 +45,8 @@ static func quick(g, t, me, foe, r: int) -> Dictionary:
 		var aim: int = Combat.base_for(r) - me.boxes("Targeting")
 		return {"range": r, "direct": r <= 20, "ok": r <= 20, "squad": true, "die_less": Combat.cover_of(t), "gun": aim, "energy": aim, "moved": t.has_moved(), "forward": r == 0 or Combat.bearing(g, t.pos) <= 60.5}
 	var gun: int = Combat.base_for(r) - Combat.cover_of(t) - me.boxes("Targeting")
-	return {"range": r, "direct": r <= 20, "ok": r <= 20, "gun": gun, "energy": gun - (0 if foe.both(side + " Shield") else foe.shield[side]), "moved": t.has_moved(), "forward": Combat.off_nose(g, Combat.toward(g, t)) <= 60.5}
+	var below := Combat.from_below(g, t)
+	return {"range": r, "direct": r <= 20, "ok": r <= 20, "gun": gun, "below": below, "energy": gun - foe.shielding("Bottom" if below > 0 else side), "moved": t.has_moved(), "forward": Combat.off_nose(g, Combat.toward(g, t)) <= 60.5}
 
 # VP cost from every hex to the nearest one with a clear shot at the enemy, over the real terrain.
 # Used when a vehicle has gone some turns without firing: it may be stuck behind a hill.
@@ -58,7 +62,7 @@ static func route_to_shot(g, enemy, me, foe) -> Dictionary:
 		for y in range(1, g.height + 1):
 			var c := Vector2i(x, y)
 			var r := Combat.distance(c, enemy.pos)
-			if r <= reach and (r == 0 or Combat.los(g, c, enemy.pos, 0, enemy.floor)):
+			if r <= reach and (r == 0 or Combat.los(g, c, enemy.pos, g.lift(), enemy.lift())):
 				if g.walks() and g.hex_at(c).terrain == "Lake": continue
 				cost[c] = 0
 				rings[0].append(c)
@@ -83,14 +87,31 @@ static func spread(g, cost: Dictionary, rings: Dictionary) -> Dictionary:
 		at += 1
 	return cost
 
+# Tries staying at this height, and one level up or down where that could make sense: up to cross open country, down to fight.
 static func plan(g, enemy, me, foe, route := {}) -> Dictionary:
+	var best := fly(g, enemy, me, foe, route)
+	if not g.high_flight or g.thrust < 1: return best
+	var steps: Array = [-1] if g.level > 0 else []
+	if g.level == 0 and me.big_gun().is_empty() and (Combat.distance(g.pos, enemy.pos) > 10 or not route.is_empty()): steps.append(1)
+	for step in steps:
+		var other = copy(g)
+		other.shift_level(step)
+		if other.level == g.level or other.risk: continue
+		var idea := fly(other, enemy, me, foe, route)
+		if not idea.is_empty() and (best.is_empty() or idea.score > best.score):
+			best = idea
+			best["climb"] = step
+	return best
+
+static func fly(g, enemy, me, foe, route := {}) -> Dictionary:
 	var sight := {}
 	var best := {}
 	var top := -INF
 	for gain in range(0, g.thrust + 1):
 		var start = copy(g)
 		for i in gain: start.accelerate()
-		if absi(start.velocity) > 6: break
+		if absi(start.velocity) > (6 if g.level == 0 else 8): break
+		if g.level > 0 and gain < g.thrust and start.velocity < 4: continue # no point in dawdling up there
 		var queue := [[start, []]]
 		var seen := {}
 		while not queue.is_empty():
@@ -101,13 +122,16 @@ static func plan(g, enemy, me, foe, route := {}) -> Dictionary:
 					var end = copy(v)
 					for i in brake: end.decelerate()
 					if end.velocity < 0: break
-					end.hull_down = end.velocity == 0 and end.max_thrust > 2 and (end.crater_free(end.pos) or can_dig(end, me)) # it can dig in here
+					end.hull_down = end.level == 0 and end.velocity == 0 and end.max_thrust > 2 and (end.crater_free(end.pos) or can_dig(end, me)) # it can dig in here
 					var s := score(end, enemy, me, foe, sight, route)
 					if s > top:
 						top = s
-						best = {"gain": gain, "path": node[1], "brake": brake, "nest": end.hull_down}
+						best = {"gain": gain, "path": node[1], "brake": brake, "nest": end.hull_down, "score": s}
 				continue
 			for act in ["move", "left", "right"]:
+				if act != "move" and not v.can_turn(-1 if act == "left" else 1): continue
+				# In flight a fast vehicle has far more places to go, so it only looks at ways forward.
+				if act != "move" and v.level > 0 and Combat.off_nose_at(posmod(v.facing + (-1 if act == "left" else 1), 6), Combat.point(enemy.pos) - Combat.point(v.pos)) > 95: continue
 				var next = copy(v)
 				_do(next, act)
 				var key := [next.pos, next.facing, next.vp, next.straight]
@@ -271,7 +295,7 @@ static func drive(g, enemy, me, foe, stale := false) -> Dictionary:
 	for w in me.arms(foe.squad and enemy.floor == 0):
 		if w.ammo != 0 and not me.broken(w): reach = maxi(reach, w.range)
 	if foe.squad and foe.hiding == 2: reach = 0
-	for c in options: sight[c] = c == enemy.pos or Combat.los(g, c, enemy.pos, 0, enemy.floor)
+	for c in options: sight[c] = c == enemy.pos or Combat.los(g, c, enemy.pos, 0, enemy.lift())
 	# The slow search for a way round is only needed when nothing in reach has a shot.
 	var shots := options.keys().filter(func(c): return sight[c] and Combat.distance(c, enemy.pos) <= reach)
 	var route := {} if not g.goal.is_empty() or (not stale and not shots.is_empty()) else route_to_shot(g, enemy, me, foe)

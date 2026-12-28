@@ -370,7 +370,7 @@ func draw_drive(font: Font, t, u) -> void:
 	for k in most: # thrust: lit, spent, lost
 		var wide := 324.0 / most
 		dials.draw_rect(Rect2(18 + k * wide, 166, wide - 5, 26), (AMBER if k < (t.max_thrust if u.ground else t.thrust) else Color("1c4552")) if k < t.max_thrust else Color("5a1a18"))
-	var state: String = "INSTALLATION" if t.fort else "CANNOT MOVE" if stuck else "UNDER WATER" if t.submerged() else "HULL DOWN" if t.hull_down else "DRIVING" if u.ground else "GROUNDED" if t.grounded else "DRIFTING" if t.adrift() else "IN FLIGHT"
+	var state: String = "INSTALLATION" if t.fort else "CANNOT MOVE" if stuck else "UNDER WATER" if t.submerged() else "HULL DOWN" if t.hull_down else "DRIVING" if u.ground else "GROUNDED" if t.grounded else "DRIFTING" if t.adrift() else ["IN FLIGHT", "TREE-TOP", "LOW ALTITUDE"][t.level]
 	dials.draw_string(font, Vector2(18, 238), state, HORIZONTAL_ALIGNMENT_LEFT, 330, 34, BAD if stuck else CYAN)
 
 # Everyone within twelve hexes, with the turret's front at the top.
